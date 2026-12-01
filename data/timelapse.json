@@ -1,0 +1,86 @@
+{
+ "frames": [
+  {
+   "year": 1973,
+   "file": "data/timelapse/1973.jpg",
+   "water_km2": 42174,
+   "valid": 0.791
+  },
+  {
+   "year": 1977,
+   "file": "data/timelapse/1977.jpg",
+   "water_km2": 37925,
+   "valid": 0.999
+  },
+  {
+   "year": 1987,
+   "file": "data/timelapse/1987.jpg",
+   "water_km2": 30701,
+   "valid": 1.0
+  },
+  {
+   "year": 1991,
+   "file": "data/timelapse/1991.jpg",
+   "water_km2": 27644,
+   "valid": 0.986
+  },
+  {
+   "year": 1995,
+   "file": "data/timelapse/1995.jpg",
+   "water_km2": 25530,
+   "valid": 0.958
+  },
+  {
+   "year": 2000,
+   "file": "data/timelapse/2000.jpg",
+   "water_km2": 19634,
+   "valid": 1.0
+  },
+  {
+   "year": 2005,
+   "file": "data/timelapse/2005.jpg",
+   "water_km2": 15181,
+   "valid": 1.0
+  },
+  {
+   "year": 2009,
+   "file": "data/timelapse/2009.jpg",
+   "water_km2": 9499,
+   "valid": 1.0
+  },
+  {
+   "year": 2014,
+   "file": "data/timelapse/2014.jpg",
+   "water_km2": 6895,
+   "valid": 1.0
+  },
+  {
+   "year": 2018,
+   "file": "data/timelapse/2018.jpg",
+   "water_km2": 9178,
+   "valid": 1.0
+  },
+  {
+   "year": 2021,
+   "file": "data/timelapse/2021.jpg",
+   "water_km2": 5566,
+   "valid": 1.0
+  },
+  {
+   "year": 2025,
+   "file": "data/timelapse/2025.jpg",
+   "water_km2": 5014,
+   "valid": 1.0
+  }
+ ],
+ "bounds": [
+  [
+   44.60195792882858,
+   58.3
+  ],
+  [
+   46.99999999999999,
+   62.19868833307872
+  ]
+ ]
+}

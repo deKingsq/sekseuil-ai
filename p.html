@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0e13">
+<title>SEKSEUIL AI — паспорт участка</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23e3b866'/%3E%3Cpath d='M32 52V24M32 34l-10-8M32 30l9-9M32 42l11-6' stroke='%23146c34' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+<style>
+  body { padding-bottom: 40px; }
+  .m { max-width: 640px; margin: 0 auto; padding: 16px; }
+  .mtop { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: rgba(10,14,19,.92); backdrop-filter: blur(8px); z-index: 5; }
+  .mtop .logo b { font-size: 16px; }
+  .hero { margin: 4px 0 14px; padding: 14px 16px; border-radius: 12px; background: linear-gradient(135deg, #14303a, #1b2a16); border: 1px solid var(--line); font-size: 14px; line-height: 1.45; color: #d7e3ea; }
+  .hero b { color: var(--sand); }
+  .others { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .others a { text-decoration: none; background: var(--panel); border: 1px solid var(--line); color: var(--text); border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 600; }
+  .others a.on { background: var(--sand); color: #1a1406; }
+  .full { display: block; text-align: center; margin-top: 22px; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="mtop">
+  <a class="logo" href="index.html">
+    <svg viewBox="0 0 64 64" aria-hidden="true" style="width:28px;height:28px">
+      <ellipse cx="32" cy="32" rx="29" ry="12" fill="none" stroke="#38bdf8" stroke-width="2.5" transform="rotate(-25 32 32)"/>
+      <circle cx="32" cy="32" r="18" fill="#e3b866"/>
+      <path d="M32 47V25M32 34l-8-6M32 30l7-7M32 40l8-5" stroke="#146c34" stroke-width="4" stroke-linecap="round" fill="none"/>
+    </svg>
+    <b>SEKSEUIL<em>·AI</em></b>
+  </a>
+  <div class="langs"><button class="lang-btn" data-lang="kk">ҚАЗ</button><button class="lang-btn" data-lang="ru">РУС</button></div>
+</div>
+<main class="m">
+  <div class="hero" id="hero"></div>
+  <div id="passRoot"></div>
+  <div class="others" id="others"></div>
+  <a class="btn full" id="fullBtn" href="index.html" data-i18n="open_map"></a>
+</main>
+<script src="data/seabed.js"></script>
+<script src="passport.js"></script>
+<script>
+(function () {
+  const D = window.SEABED, byId = Object.fromEntries(D.cells.map(c => [c.id, c]));
+  window.SX_VARS = { y: D.years[D.years.length - 1], y0: D.years[0], n: D.years.length };
+  const HERO = {
+    kk: "Сіз Арал теңізінің құрғап қалған түбіндегі нақты учаскенің паспортын ашып тұрсыз. Деректер — <b>Landsat спутниктері</b>, талдау — <b>жасанды интеллект</b>.",
+    ru: "Вы открыли паспорт реального участка на высохшем дне Аральского моря. Данные — <b>спутники Landsat</b>, анализ — <b>искусственный интеллект</b>."
+  };
+  function render() {
+    const id = (location.hash.replace("#", "").replace("plot=", "") || D.featured[0].id).toUpperCase();
+    const c = byId[id] || byId[D.featured[0].id];
+    window.SX.mountPassport(document.getElementById("passRoot"), D, c);
+    document.getElementById("hero").innerHTML = HERO[window.SX.lang] || HERO.ru;
+    document.getElementById("others").innerHTML = D.featured.map(f => `<a href="#${f.id}" class="${f.id === c.id ? "on" : ""}">▣ ${f.id}</a>`).join("");
+    document.getElementById("fullBtn").href = "index.html#plot=" + c.id;
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll(".lang-btn").forEach(b => b.addEventListener("click", () => { window.SX.setLang(b.dataset.lang); render(); }));
+  window.addEventListener("hashchange", render);
+  window.SX.setLang(window.SX.lang);
+  render();
+})();
+</script>
+</body>
+</html>
