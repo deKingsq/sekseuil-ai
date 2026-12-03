@@ -66,7 +66,7 @@ body.idle .nav-btn, body.idle .keys-hint { opacity: 0; }
 .h2.wide { max-width: 1500px; }
 
 /* 1 · обложка */
-.mega { margin-top: 28px; font: 900 clamp(84px, 12.5vw, 250px)/.8 var(--display); letter-spacing: -.06em; }
+.mega { margin-top: 28px; font: 900 clamp(64px, 10.6vw, 220px)/.82 var(--display); letter-spacing: -.06em; }
 .mega .ln { display: block; }
 .mega .acc { text-shadow: 0 0 60px rgba(212, 255, 58, .35); }
 .hint { margin-top: 48px; display: flex; align-items: center; gap: 14px; font: 600 14px var(--sans); color: var(--faint); letter-spacing: .06em; }
@@ -209,7 +209,7 @@ kbd { font: 700 13px var(--sans); color: var(--text); border: 1px solid var(--li
 .road li:first-child b { background: var(--accent); color: var(--accent-ink); }
 
 /* 11 · финал */
-.thanks { font: 900 clamp(110px, 16vw, 330px)/.8 var(--display); letter-spacing: -.07em;
+.thanks { font: 900 clamp(64px, 9.6vw, 210px)/.86 var(--display); letter-spacing: -.06em; white-space: nowrap; padding-right: .06em;
   background: linear-gradient(100deg, var(--text) 20%, var(--accent) 55%, var(--water)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .qr-row { display: flex; align-items: center; gap: 24px; margin-top: 40px; }
 .qr { width: 150px; height: 150px; padding: 10px; border-radius: 18px; background: #fff; flex: none; box-shadow: 0 0 0 6px rgba(212, 255, 58, .25), 0 20px 60px rgba(0, 0, 0, .5); }
@@ -246,3 +246,22 @@ kbd { font: 700 13px var(--sans); color: var(--text); border: 1px solid var(--li
 .s-sol .fcard h3 { margin-top: 0; font-size: clamp(19px, 1.6vw, 28px); }
 .s-sol .fcard p { margin-top: 4px; font-size: clamp(13.5px, 1vw, 16px); }
 .s-sol .fcard > b { top: 14px; right: 16px; font-size: 12px; }
+
+/* 7 · NFC: телефон и карточка всегда помещаются по высоте экрана */
+.phone { width: min(340px, 26vw, calc((100vh - 190px) * 9 / 19)); }
+@media (max-height: 860px) {
+  .s-nfc .pad { padding-top: 84px; padding-bottom: 54px; }
+  .s-nfc .h2 { font-size: clamp(32px, 3.9vw, 62px); margin-top: 14px; }
+  .s-nfc .lead { margin-top: 14px; font-size: clamp(15px, 1.25vw, 19px); }
+  .nfc-card { margin-top: 22px; width: min(300px, 100%); padding: 16px 18px; }
+  .nc-id { font-size: clamp(44px, 4vw, 62px); }
+}
+
+/* 9 · проверка модели на проекторе 4:3 — две колонки, без списка признаков */
+@media (max-width: 1100px), (max-aspect-ratio: 4/3) {
+  .s-check .split.ai { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 3vw; }
+  .s-check .imp { display: none; }
+  .s-check .mn { font-size: clamp(54px, 6.4vw, 96px); }
+  .s-check .metrics { gap: 28px; margin-top: 22px; }
+  .s-check .lead { font-size: clamp(14px, 1.5vw, 18px); }
+}
