@@ -68,11 +68,7 @@
   // первые INTRO доли прокрутки — заставка (заголовок), дальше кадры 1977→2025
   const INTRO = 0.07;
   const tl = $("aral"), media = $("tlMedia"), intro = $("intro"), tlText = $("tlText");
-  let aral = null;
-  try {
-    if (window.SXAral && window.SXAral.mount && window.SX_TLTEX) aral = window.SXAral.mount($("aral3d"), { TL });
-  } catch (e) { console.warn("3D Арала недоступно, показываю 2D:", e); aral = null; }
-  if (aral && !aral.isStatic) tl.classList.add("has3d");
+  let aral = null;   // 3D-модель Арала: монтируется, когда догрузятся скрипты (см. load3D ниже)
   const imgs = frames.map((f, k) => {
     const im = document.createElement("img");
     im.src = f.file; im.alt = "Landsat " + f.year; im.style.zIndex = k;
@@ -167,13 +163,7 @@
 
   // ================= 3 · 3D-дно
   const d3sec = $("d3"), d3head = d3sec.querySelector(".d3-head");
-  let scene = null;
-  try {
-    if (window.SX3D && window.SX3D.mount) {
-      scene = window.SX3D.mount($("scene3d"), { D, onPick: id => { scrollToMap(true); openCell(id); } });
-    }
-  } catch (e) { console.warn("3D недоступно:", e); scene = null; }
-  if (!scene) d3sec.hidden = true;
+  let scene = null;  // 3D-дно: тоже монтируется после догрузки
   $("d3Modes").addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b || !scene) return;
     $("d3Modes").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
@@ -365,6 +355,41 @@
   }
   window.addEventListener("hashchange", route);
   route();
+
+  // ================= 3D: догружаем в фоне (three.js + текстуры ~6 МБ), страница уже работает
+  // Пока грузится — виден 2D-таймлапс; если 3D не поднялось — 2D остаётся, блок 3D-дна скрывается.
+  const VER = (((document.currentScript || {}).src || "").match(/\?v=[^&#]+/) || [""])[0];
+  function loadScripts(list, done) {
+    let i = 0;
+    (function next() {
+      if (i >= list.length) return done(true);
+      const s = document.createElement("script");
+      s.src = list[i++] + VER;
+      s.onload = next;
+      s.onerror = () => done(false);
+      document.body.appendChild(s);
+    })();
+  }
+  function mount3D(ok) {
+    if (ok) {
+      try {
+        if (window.SXAral && window.SX_TLTEX) aral = window.SXAral.mount($("aral3d"), { TL });
+      } catch (e) { console.warn("3D Арала недоступно, остаётся 2D:", e); aral = null; }
+      if (aral && !aral.isStatic) { tl.classList.add("has3d"); if (aral.relabel) aral.relabel(); }
+      try {
+        if (window.SX3D) scene = window.SX3D.mount($("scene3d"), { D, onPick: id => { scrollToMap(true); openCell(id); } });
+      } catch (e) { console.warn("3D-дно недоступно:", e); scene = null; }
+      if (scene && scene.relabel) scene.relabel();
+    }
+    if (!scene) {
+      // убрать пустой блок, не сдвигая то, что пользователь сейчас видит
+      const before = d3sec.getBoundingClientRect().top < 0 ? d3sec.offsetHeight : 0;
+      d3sec.hidden = true;
+      if (before) window.scrollBy(0, -before);
+    }
+    requestTick();
+  }
+  loadScripts(["vendor/three.min.js", "data/tl-tex.js", "aral3d.js", "data/tex.js", "scene3d.js"], mount3D);
 
   // ================= клавиши для защиты
   // Пробел — таймлапс (старт/пауза), ←/→ — кадр таймлапса, 1–6 — паспорта NFC, Esc — закрыть паспорт
