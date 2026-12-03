@@ -1,0 +1,25 @@
+/* SEKSEUIL AI — 3D-диорама Арала (aral3d.js). Контейнер размеряет хост-страница. */
+.sxaral { position: relative; overflow: hidden; background: var(--bg); }
+.sxaral-root { position: absolute; inset: 0; overflow: hidden; }
+.sxaral-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; outline: none; }
+.sxaral-vignette {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(130% 100% at 62% 48%, transparent 55%, rgba(7, 8, 7, .7) 100%),
+    linear-gradient(to bottom, rgba(7, 8, 7, .25), transparent 20%, transparent 80%, rgba(7, 8, 7, .5));
+}
+.sxaral-root.is-lost .sxaral-canvas { opacity: 0; }
+.sxaral-cap {
+  position: absolute; right: var(--gut); bottom: 16px; margin: 0;
+  max-width: min(400px, calc(100% - 32px));
+  font: 500 11px/1.45 var(--sans);
+  color: var(--muted); text-align: right;
+  padding: 7px 12px 7px 12px;
+  background: rgba(7, 8, 7, .55);
+  border-right: 2px solid var(--water);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+@media (max-width: 700px) {
+  .sxaral-cap { top: calc(var(--hh, 56px) + 46px); bottom: auto; right: 12px; max-width: calc(100% - 24px); font-size: 10px; }
+}

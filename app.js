@@ -64,16 +64,15 @@
   const cls = Object.fromEntries(D.classes.map(c => [c.k, c]));
   document.querySelectorAll(".yrs").forEach(el => (el.textContent = `${Y0}–${Y1}`));
 
-  // ================= 0 · HERO
-  const hero = $("hero"), heroWord = $("heroWord");
-  const heroImg = document.createElement("img");
-  heroImg.src = frames[0].file; heroImg.alt = ""; heroImg.className = "hero-img";
-  Object.assign(heroImg.style, { position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", opacity: "0", pointerEvents: "none" });
-  hero.querySelector(".hero-pin").prepend(heroImg);
-  const heroSides = hero.querySelectorAll(".hero-kicker, .hero-bottom");
-
-  // ================= 1 · таймлапс по прокрутке
-  const tl = $("aral"), media = $("tlMedia");
+  // ================= 1 · 3D-модель Арала + таймлапс по прокрутке
+  // первые INTRO доли прокрутки — заставка (заголовок), дальше кадры 1977→2025
+  const INTRO = 0.07;
+  const tl = $("aral"), media = $("tlMedia"), intro = $("intro"), tlText = $("tlText");
+  let aral = null;
+  try {
+    if (window.SXAral && window.SXAral.mount && window.SX_TLTEX) aral = window.SXAral.mount($("aral3d"), { TL });
+  } catch (e) { console.warn("3D Арала недоступно, показываю 2D:", e); aral = null; }
+  if (aral && !aral.isStatic) tl.classList.add("has3d");
   const imgs = frames.map((f, k) => {
     const im = document.createElement("img");
     im.src = f.file; im.alt = "Landsat " + f.year; im.style.zIndex = k;
@@ -91,9 +90,17 @@
   const segs = [...$("tlTrack").querySelectorAll("i")];
   const sat = y => y < 1984 ? "Landsat 1–2 MSS" : y < 2013 ? "Landsat 5/7 TM" : "Landsat 8/9 OLI";
   let lastYear = null;
-  function renderTL(p) {
+  function renderTL(raw) {
+    // заставка уходит, год и счётчики появляются
+    const io = clamp(raw / INTRO, 0, 1);
+    intro.style.opacity = String(1 - io);
+    intro.style.translate = `0 ${-60 * io}px`;
+    intro.style.pointerEvents = io > 0.5 ? "none" : "";
+    tlText.style.opacity = String(clamp((raw - INTRO * 0.6) / (INTRO * 0.5), 0, 1));
+    const p = clamp((raw - INTRO) / (1 - INTRO), 0, 1);
+    if (aral) aral.setProgress(p);
     const f = p * (N - 1), i = Math.min(Math.floor(f), N - 2), k = clamp(f - i, 0, 1);
-    imgs.forEach((im, j) => { im.style.opacity = j < i ? 0 : j === i ? 1 : j === i + 1 ? k : 0; });
+    if (!tl.classList.contains("has3d")) imgs.forEach((im, j) => { im.style.opacity = j < i ? 0 : j === i ? 1 : j === i + 1 ? k : 0; });
     const yr = frames[Math.round(f)].year;
     if (yr !== lastYear) { $("tlYear").textContent = yr; $("tlSat").textContent = sat(yr); lastYear = yr; }
     const w = lerp(frames[i].water_km2, frames[i + 1].water_km2, k);
@@ -303,15 +310,7 @@
     ticking = false;
     const docH = document.documentElement.scrollHeight - innerHeight;
     prog.style.transform = `scaleX(${clamp(scrollY / Math.max(1, docH), 0, 1)})`;
-    top.classList.toggle("solid", scrollY > innerHeight * 0.6);
-    // hero: слово растёт, снимок проявляется
-    const hp = secP(hero);
-    const e = Math.pow(hp, 2.2);
-    heroWord.style.transform = `scale(${1 + e * 7})`;
-    heroWord.style.opacity = String(1 - clamp((hp - 0.55) / 0.35, 0, 1));
-    heroImg.style.opacity = String(clamp((hp - 0.35) / 0.45, 0, 1));
-    heroImg.style.transform = `scale(${1.25 - 0.25 * clamp(hp, 0, 1)})`;
-    heroSides.forEach(s => (s.style.opacity = String(1 - clamp(hp / 0.25, 0, 1))));
+    top.classList.toggle("solid", scrollY > 40);
     renderTL(secP(tl));
     if (words.length) renderProblem();
     if (scene && !d3sec.hidden) {
@@ -342,6 +341,7 @@
     $("lblRgbLast").textContent = t("l_rgb_last", { y: Y1 });
     $("lblRgbFirst").textContent = t("l_rgb_first", { y: Y0 });
     if (scene && scene.relabel) scene.relabel();
+    if (aral && aral.relabel) aral.relabel();
     const open = document.querySelector("#passRoot .pp");
     if (open && !$("sidePass").hidden) SX.mountPassport($("passRoot"), D, byId[open.dataset.id]);
     document.querySelectorAll(".imp").forEach(el => { if (el.classList.contains("in")) el.classList.add("in"); });
@@ -377,8 +377,9 @@
     const [a, b] = secRange(tl);
     if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && scrollY >= a - 2 && scrollY <= b + 2) {
       e.preventDefault(); stopAuto();
-      const f = Math.round(secP(tl) * (N - 1)) + (e.key === "ArrowRight" ? 1 : -1);
-      window.scrollTo(0, lerp(a, b, clamp(f, 0, N - 1) / (N - 1)));
+      const p = clamp((secP(tl) - INTRO) / (1 - INTRO), 0, 1);
+      const f = clamp(Math.round(p * (N - 1)) + (e.key === "ArrowRight" ? 1 : -1), 0, N - 1);
+      window.scrollTo(0, lerp(a, b, INTRO + f / (N - 1) * (1 - INTRO)));
       return;
     }
     const n = parseInt(e.key, 10);

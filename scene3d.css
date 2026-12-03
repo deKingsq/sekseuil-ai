@@ -29,7 +29,7 @@
   background: linear-gradient(var(--accent, #d4ff3a), rgba(212, 255, 58, 0));
 }
 .sx3d-pin-n, .sx3d-pin-id {
-  display: block; font-family: var(--display, "Unbounded", system-ui, sans-serif); line-height: 1;
+  display: block; font-family: var(--display, "Montserrat", system-ui, sans-serif); line-height: 1;
   border: 1px solid rgba(212, 255, 58, .55);
   transition: background .2s, color .2s, border-color .2s;
 }
@@ -51,7 +51,7 @@
 .sx3d-cap {
   position: absolute; left: var(--gut, 16px); bottom: 16px; margin: 0;
   max-width: min(440px, calc(100% - 32px));
-  font: 500 12px/1.45 var(--sans, "Manrope", system-ui, sans-serif);
+  font: 500 12px/1.45 var(--sans, "Onest", system-ui, sans-serif);
   color: var(--muted, #9b9a92);
   padding: 8px 12px 8px 14px;
   background: rgba(7, 8, 7, .6);

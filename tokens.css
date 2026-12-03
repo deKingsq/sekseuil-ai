@@ -1,5 +1,5 @@
 /* SEKSEUIL AI — общая дизайн-система (подключается первой на всех страницах).
-   Стиль: тёмный кинематографичный лендинг, огромная типографика Unbounded, один яркий акцент (лайм). */
+   Стиль: тёмный кинематографичный лендинг, огромная типографика Montserrat, один яркий акцент (лайм). */
 :root {
   --bg: #070807;          /* почти чёрный */
   --bg-2: #0f110f;        /* панели */
@@ -14,8 +14,9 @@
   --water: #4fb3ff;       /* море */
   --sand: #e2b866;        /* песок / бывшее дно */
   --gain: #22c55e; --loss: #ef4444; --salt: #f5f5f0; --pot: #f5b83c;  /* цвета классов = classes.png */
-  --display: "Unbounded", "Manrope", "Segoe UI", system-ui, sans-serif;
-  --sans: "Manrope", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  /* оба шрифта проверены: есть все казахские буквы ә ғ қ ң ө ұ ү һ і (Unbounded и Manrope их НЕ содержат) */
+  --display: "Montserrat", "Onest", "Segoe UI", system-ui, sans-serif;
+  --sans: "Onest", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
   --r: 18px;              /* скругление карточек */
   --hh: 64px;             /* высота шапки */
   --gut: clamp(16px, 3vw, 48px);

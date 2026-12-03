@@ -12,13 +12,14 @@
 <link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="stylesheet" href="passport.css">
 <link rel="stylesheet" href="scene3d.css">
+<link rel="stylesheet" href="aral3d.css">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
 <div class="progress" id="progress"></div>
 
 <header class="top" id="top">
-  <a class="logo" href="#hero" aria-label="SEKSEUIL AI">
+  <a class="logo" href="#aral" aria-label="SEKSEUIL AI">
     <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v24M4 16h24M7.5 7.5l17 17M24.5 7.5l-17 17" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>
     <span>SEKSEUIL <b>AI</b></span>
   </a>
@@ -32,26 +33,21 @@
 </header>
 
 <main>
-<!-- ============ 0 · HERO «АРАЛ» ============ -->
-<section class="hero" id="hero">
-  <div class="hero-pin">
-    <div class="hero-kicker"><span>INNOFEST Kyzylorda 2026</span><span>AI Software Development</span></div>
-    <h1 class="hero-word" id="heroWord" aria-label="Арал">АРАЛ</h1>
-    <div class="hero-bottom">
+<!-- ============ 1 · 3D-МОДЕЛЬ АРАЛА: море высыхает при прокрутке ============ -->
+<section class="tl" id="aral">
+  <div class="tl-pin">
+    <div class="aral3d" id="aral3d"></div>
+    <div class="tl-media" id="tlMedia">
+      <div class="tl-scale" id="tlScale"><span>100 km</span><i></i></div>
+    </div>
+    <div class="tl-sat" id="tlSat"></div>
+    <div class="intro" id="intro">
+      <div class="eyebrow"><span class="dot"></span><span>INNOFEST Kyzylorda 2026 · AI Software</span></div>
+      <h1 class="intro-h" data-i18n="tl_title"></h1>
       <p class="hero-lead" data-i18n-html="hero_lead"></p>
       <div class="scroll-cue"><i></i><span data-i18n="scroll_cue"></span></div>
     </div>
-  </div>
-</section>
-
-<!-- ============ 1 · МОРЕ ВЫСЫХАЕТ ПРИ ПРОКРУТКЕ ============ -->
-<section class="tl" id="aral">
-  <div class="tl-pin">
-    <div class="tl-media" id="tlMedia">
-      <div class="tl-sat" id="tlSat"></div>
-      <div class="tl-scale" id="tlScale"><span>100 km</span><i></i></div>
-    </div>
-    <div class="tl-text">
+    <div class="tl-text" id="tlText">
       <div class="eyebrow"><span class="dot"></span><span data-i18n="tl_kicker"></span></div>
       <div class="tl-year" id="tlYear">1977</div>
       <div class="tl-stats">
@@ -203,8 +199,10 @@
 <script src="data/timelapse.js"></script>
 <script src="data/seabed.js"></script>
 <script src="data/tex.js"></script>
+<script src="data/tl-tex.js"></script>
 <script src="passport.js"></script>
 <script src="scene3d.js"></script>
+<script src="aral3d.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
