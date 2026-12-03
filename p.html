@@ -3,64 +3,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0a0e13">
+<meta name="theme-color" content="#0e0d0b">
+<meta name="description" content="Паспорт участка высохшего дна Аральского моря — SEKSEUIL AI, Landsat 2014–2025.">
 <title>SEKSEUIL AI — паспорт участка</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23e3b866'/%3E%3Cpath d='M32 52V24M32 34l-10-8M32 30l9-9M32 42l11-6' stroke='%23146c34' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e0d0b'/%3E%3Cpath d='M6 9c5-5 17-5 21 2s1 16-7 17S2 25 3 17 4 11 6 9z' fill='none' stroke='%2362b4e8' stroke-width='1.8' opacity='.5'/%3E%3Cpath d='M10 11c4-3 12-2 14 3s-1 11-6 11-10-3-10-8 0-5 2-6z' fill='none' stroke='%2362b4e8' stroke-width='1.8' opacity='.85'/%3E%3Cpath d='M14 14c3-1 7 0 7 4s-2 5-5 5-4-3-4-5 1-3 2-4z' fill='%23d9a845'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/fonts.css">
 <link rel="stylesheet" href="app.css">
 <style>
-  body { padding-bottom: 40px; }
-  .m { max-width: 640px; margin: 0 auto; padding: 16px; }
-  .mtop { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: rgba(10,14,19,.92); backdrop-filter: blur(8px); z-index: 5; }
-  .mtop .logo b { font-size: 16px; }
-  .hero { margin: 4px 0 14px; padding: 14px 16px; border-radius: 12px; background: linear-gradient(135deg, #14303a, #1b2a16); border: 1px solid var(--line); font-size: 14px; line-height: 1.45; color: #d7e3ea; }
-  .hero b { color: var(--sand); }
-  .others { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-  .others a { text-decoration: none; background: var(--panel); border: 1px solid var(--line); color: var(--text); border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 600; }
-  .others a.on { background: var(--sand); color: #1a1406; }
-  .full { display: block; text-align: center; margin-top: 22px; text-decoration: none; }
+  body { background: var(--bg-2); }
+  .mtop { position: sticky; top: 0; z-index: 10; height: 52px; padding: 0 16px; padding-top: env(safe-area-inset-top);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: rgba(21, 20, 17, .9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .mtop .logo svg { width: 24px; height: 24px; }
+  .mtop .logo .wm { font-size: 13.5px; }
+  .m { max-width: 600px; margin: 0 auto; padding: 18px 16px calc(40px + env(safe-area-inset-bottom)); }
+  .intro { font-size: 14px; line-height: 1.5; color: var(--muted); padding-bottom: 18px; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
+  .intro b { color: var(--text); font-weight: 500; }
+  #passRoot { padding: 0; }
+  .pp-id { font-size: 64px; }
+  .others { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line-2); }
+  .others .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 12px; }
+  .others a { display: block; background: var(--bg-2); padding: 11px 10px 12px; text-decoration: none; }
+  .others a b { display: block; font: 600 16px var(--mono); color: var(--text); }
+  .others a span { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 11.5px; line-height: 1.3; color: var(--muted); }
+  .others a span i { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+  .others a.on { background: var(--bg-3); }
+  .others a.on b { color: var(--sand); }
+  .full { width: 100%; height: 48px; margin-top: 20px; }
+  .credit { margin-top: 26px; color: var(--faint); font: 500 10.5px/1.6 var(--mono); letter-spacing: .05em; text-transform: uppercase; text-align: center; }
 </style>
 </head>
 <body>
-<div class="mtop">
-  <a class="logo" href="index.html">
-    <svg viewBox="0 0 64 64" aria-hidden="true" style="width:28px;height:28px">
-      <ellipse cx="32" cy="32" rx="29" ry="12" fill="none" stroke="#38bdf8" stroke-width="2.5" transform="rotate(-25 32 32)"/>
-      <circle cx="32" cy="32" r="18" fill="#e3b866"/>
-      <path d="M32 47V25M32 34l-8-6M32 30l7-7M32 40l8-5" stroke="#146c34" stroke-width="4" stroke-linecap="round" fill="none"/>
+<header class="mtop">
+  <a class="logo" href="index.html" aria-label="SEKSEUIL AI">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M6 9c5-5 17-5 21 2s1 16-7 17S2 25 3 17 4 11 6 9z" fill="none" stroke="#62b4e8" stroke-width="1.6" opacity=".45"/>
+      <path d="M10 11c4-3 12-2 14 3s-1 11-6 11-10-3-10-8 0-5 2-6z" fill="none" stroke="#62b4e8" stroke-width="1.6" opacity=".8"/>
+      <path d="M14 14c3-1 7 0 7 4s-2 5-5 5-4-3-4-5 1-3 2-4z" fill="#d9a845"/>
     </svg>
-    <b>SEKSEUIL<em>·AI</em></b>
+    <span class="wm">SEKSEUIL<em>AI</em></span>
   </a>
   <div class="langs"><button class="lang-btn" data-lang="kk">ҚАЗ</button><button class="lang-btn" data-lang="ru">РУС</button></div>
-</div>
+</header>
 <main class="m">
-  <div class="hero" id="hero"></div>
+  <p class="intro" data-i18n-html="p_intro"></p>
   <div id="passRoot"></div>
-  <div class="others" id="others"></div>
-  <a class="btn full" id="fullBtn" href="index.html" data-i18n="open_map"></a>
+  <nav class="others">
+    <span class="label" data-i18n="pass_other"></span>
+    <div class="grid" id="others"></div>
+  </nav>
+  <a class="btn full" id="fullBtn" href="index.html"><span data-i18n="open_map"></span>
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+  <div class="credit">Landsat 8/9 · NASA / USGS<br>SEKSEUIL AI · INNOFEST Kyzylorda 2026</div>
 </main>
 <script src="data/seabed.js"></script>
 <script src="passport.js"></script>
 <script>
 (function () {
-  const D = window.SEABED, byId = Object.fromEntries(D.cells.map(c => [c.id, c]));
+  const D = window.SEABED, byId = Object.fromEntries(D.cells.map(c => [c.id, c])), { t, VCOLOR } = window.SX;
   window.SX_VARS = { y: D.years[D.years.length - 1], y0: D.years[0], n: D.years.length };
-  const HERO = {
-    kk: "Сіз Арал теңізінің құрғап қалған түбіндегі нақты учаскенің паспортын ашып тұрсыз. Деректер — <b>Landsat спутниктері</b>, талдау — <b>жасанды интеллект</b>.",
-    ru: "Вы открыли паспорт реального участка на высохшем дне Аральского моря. Данные — <b>спутники Landsat</b>, анализ — <b>искусственный интеллект</b>."
-  };
-  function render() {
+  function render(keepScroll) {
     const id = (location.hash.replace("#", "").replace("plot=", "") || D.featured[0].id).toUpperCase();
     const c = byId[id] || byId[D.featured[0].id];
     window.SX.mountPassport(document.getElementById("passRoot"), D, c);
-    document.getElementById("hero").innerHTML = HERO[window.SX.lang] || HERO.ru;
-    document.getElementById("others").innerHTML = D.featured.map(f => `<a href="#${f.id}" class="${f.id === c.id ? "on" : ""}">▣ ${f.id}</a>`).join("");
+    document.getElementById("others").innerHTML = D.featured.map(f => {
+      const fc = byId[f.id];
+      return `<a href="#${f.id}" class="${f.id === c.id ? "on" : ""}"><b>${f.id}</b><span><i style="background:${VCOLOR[fc.v]}"></i>${t("ft_" + f.id)}</span></a>`;
+    }).join("");
     document.getElementById("fullBtn").href = "index.html#plot=" + c.id;
-    window.scrollTo(0, 0);
+    document.title = "SEKSEUIL AI — " + c.id;
+    if (!keepScroll) window.scrollTo(0, 0);
   }
-  document.querySelectorAll(".lang-btn").forEach(b => b.addEventListener("click", () => { window.SX.setLang(b.dataset.lang); render(); }));
-  window.addEventListener("hashchange", render);
+  document.querySelectorAll(".lang-btn").forEach(b => b.addEventListener("click", () => { window.SX.setLang(b.dataset.lang); render(true); }));
+  window.addEventListener("hashchange", () => render(false));
   window.SX.setLang(window.SX.lang);
-  render();
+  render(false);
 })();
 </script>
 </body>

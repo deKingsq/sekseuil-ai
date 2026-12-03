@@ -3,84 +3,125 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e0d0b">
+<meta name="description" content="SEKSEUIL AI — спутниковый ИИ-мониторинг озеленения высохшего дна Аральского моря. Landsat 2014–2025, Random Forest.">
 <title>SEKSEUIL AI — Арал</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23e3b866'/%3E%3Cpath d='M32 52V24M32 34l-10-8M32 30l9-9M32 42l11-6' stroke='%23146c34' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e0d0b'/%3E%3Cpath d='M6 9c5-5 17-5 21 2s1 16-7 17S2 25 3 17 4 11 6 9z' fill='none' stroke='%2362b4e8' stroke-width='1.8' opacity='.5'/%3E%3Cpath d='M10 11c4-3 12-2 14 3s-1 11-6 11-10-3-10-8 0-5 2-6z' fill='none' stroke='%2362b4e8' stroke-width='1.8' opacity='.85'/%3E%3Cpath d='M14 14c3-1 7 0 7 4s-2 5-5 5-4-3-4-5 1-3 2-4z' fill='%23d9a845'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/fonts.css">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="logo" href="#aral">
-    <svg viewBox="0 0 64 64" aria-hidden="true">
-      <ellipse cx="32" cy="32" rx="29" ry="12" fill="none" stroke="#38bdf8" stroke-width="2.5" transform="rotate(-25 32 32)"/>
-      <circle cx="32" cy="32" r="18" fill="#e3b866"/>
-      <path d="M32 47V25M32 34l-8-6M32 30l7-7M32 40l8-5" stroke="#146c34" stroke-width="4" stroke-linecap="round" fill="none"/>
-      <circle cx="56" cy="20" r="4" fill="#38bdf8"/>
+  <a class="logo" href="#aral" aria-label="SEKSEUIL AI">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M6 9c5-5 17-5 21 2s1 16-7 17S2 25 3 17 4 11 6 9z" fill="none" stroke="#62b4e8" stroke-width="1.6" opacity=".45"/>
+      <path d="M10 11c4-3 12-2 14 3s-1 11-6 11-10-3-10-8 0-5 2-6z" fill="none" stroke="#62b4e8" stroke-width="1.6" opacity=".8"/>
+      <path d="M14 14c3-1 7 0 7 4s-2 5-5 5-4-3-4-5 1-3 2-4z" fill="#d9a845"/>
     </svg>
-    <div><b>SEKSEUIL<em>·AI</em></b><small data-i18n="brand_sub"></small></div>
+    <span><span class="wm">SEKSEUIL<em>AI</em></span><small data-i18n="brand_sub"></small></span>
   </a>
-  <nav class="nav">
-    <a href="#aral" data-i18n="nav_aral"></a><a href="#map-sec" data-i18n="nav_map"></a><a href="#ai" data-i18n="nav_ai"></a>
+  <nav class="nav" id="nav">
+    <a href="#aral"><i>01</i><span data-i18n="nav_aral"></span></a>
+    <a href="#map-sec"><i>02</i><span data-i18n="nav_map"></span></a>
+    <a href="#ai"><i>03</i><span data-i18n="nav_ai"></span></a>
   </nav>
   <div class="langs"><button class="lang-btn" data-lang="kk">ҚАЗ</button><button class="lang-btn" data-lang="ru">РУС</button></div>
 </div></header>
 
-<section id="aral"><div class="wrap">
-  <div class="kicker">INNOFEST KYZYLORDA 2026 · AI SOFTWARE</div>
-  <h1 class="h1" data-i18n="tl_title"></h1>
-  <div class="tl">
-    <div>
-      <div class="tl-view" id="tlView"><div class="tl-year" id="tlYear"></div><div class="tl-sat" id="tlSat"></div></div>
-      <div class="tl-ctrl">
-        <button class="btn" id="tlPlay" data-i18n="tl_play"></button>
-        <input type="range" class="yr" id="tlRange" min="0" value="0" step="1">
-      </div>
-      <div class="ticks" id="tlTicks"></div>
-      <div class="caption" data-i18n="tl_caption"></div>
+<main>
+<!-- 01 · таймлапс -->
+<section id="aral" class="wrap hero">
+  <div class="stage">
+    <div class="tl-view" id="tlView">
+      <div class="tl-sat" id="tlSat"></div>
+      <div class="tl-year" id="tlYear"></div>
+      <div class="tl-scale" id="tlScale"><span>100 km</span><i></i></div>
     </div>
-    <div class="tl-side">
-      <div class="big"><div class="n sea" id="tlWater">—</div><div class="l" data-i18n="tl_water"></div></div>
-      <div class="big"><div class="n red" id="tlLost">—</div><div class="l" data-i18n="tl_lost"></div></div>
-      <div class="big"><div class="bars" id="tlBars"></div><div class="bars-l" id="tlBarsL"></div></div>
+    <div class="tl-ctrl">
+      <button class="btn play" id="tlPlay" type="button"></button>
+      <div class="scrub">
+        <input type="range" class="rng" id="tlRange" min="0" value="0" step="1">
+        <div class="ticks" id="tlTicks"></div>
+      </div>
     </div>
   </div>
-</div></section>
+  <div class="hero-text">
+    <div class="kicker">INNOFEST Kyzylorda 2026 · AI Software</div>
+    <h1 data-i18n="tl_title"></h1>
+    <p class="hero-lead" data-i18n-html="hero_lead"></p>
+    <div class="hero-stats">
+      <div><div class="label" data-i18n="tl_water"></div><div class="n" id="tlWater">—</div></div>
+      <div><div class="label" data-i18n="tl_lost"></div><div class="n" id="tlLost">—</div></div>
+    </div>
+    <svg class="wchart" id="wchart" viewBox="0 0 600 190" role="img"></svg>
+    <div class="caption" data-i18n="tl_caption"></div>
+  </div>
+</section>
 
-<section id="map-sec"><div class="wrap">
-  <div class="kicker">LANDSAT 8/9 · <span id="yrRange"></span> · RANDOM FOREST</div>
-  <h1 class="h1" data-i18n="nav_map"></h1>
-  <div class="kpis" id="kpis"></div>
+<!-- 02 · карта ИИ -->
+<section id="map-sec" class="sec"><div class="wrap">
+  <header class="sec-head">
+    <span class="sec-n">02</span>
+    <h2 data-i18n="nav_map"></h2>
+    <span class="sec-meta">Landsat 8/9 · <span id="yrRange"></span> · Random Forest</span>
+    <p class="sec-lead" data-i18n="map_lead"></p>
+  </header>
+  <div class="ledger" id="kpis"></div>
   <div class="mapgrid">
-    <div id="map"></div>
+    <div class="mapwrap"><div id="map"></div><div class="map-src">Landsat 8/9 OLI · NASA / USGS</div></div>
     <aside class="side" id="side">
-      <div id="sideCtl" class="ctl">
-        <h4 data-i18n="layers"></h4>
-        <label class="chk"><input type="checkbox" data-layer="rgbLast" checked><span id="lblRgbLast"></span></label>
-        <label class="chk"><input type="checkbox" data-layer="rgbFirst"><span id="lblRgbFirst"></span></label>
-        <label class="chk"><input type="checkbox" data-layer="ndvi"><span data-i18n="l_ndvi"></span></label>
-        <div class="yearbox" id="ndviBox" hidden><span data-i18n="year"></span><input type="range" class="yr" id="ndviYear" min="0" value="0"><b id="ndviYearL"></b></div>
-        <label class="chk"><input type="checkbox" data-layer="classes" checked><span data-i18n="l_classes"></span></label>
-        <label class="chk"><input type="checkbox" data-layer="pot"><span data-i18n="l_pot"></span></label>
-        <label class="chk"><input type="checkbox" data-layer="shore" checked><span data-i18n="l_shore"></span></label>
-        <label class="chk"><input type="checkbox" data-layer="cells" checked><span data-i18n="l_cells"></span></label>
-        <h4 style="margin-top:16px" data-i18n="legend"></h4>
-        <ul class="leg" id="legend"></ul>
-        <div class="hint" data-i18n="click_hint"></div>
-        <h4 data-i18n="nfc_cards"></h4>
-        <div class="feat" id="feat"></div>
+      <div id="sideCtl">
+        <div class="side-sec">
+          <span class="label" data-i18n="nfc_cards"></span>
+          <div class="feat" id="feat"></div>
+        </div>
+        <div class="side-sec">
+          <span class="label" data-i18n="layers"></span>
+          <label class="tg"><input type="checkbox" data-layer="classes" checked><span class="box"></span><span data-i18n="l_classes"></span></label>
+          <label class="tg"><input type="checkbox" data-layer="pot"><span class="box"></span><span data-i18n="l_pot"></span></label>
+          <div class="ramp" id="potRamp" hidden>
+            <i style="background:linear-gradient(90deg,rgb(60,40,120),rgb(120,60,160) 40%,rgb(230,120,60) 60%,rgb(255,210,60) 80%,rgb(255,255,160))"></i>
+            <div><span data-i18n="low"></span><span data-i18n="high"></span></div>
+          </div>
+          <label class="tg"><input type="checkbox" data-layer="ndvi"><span class="box"></span><span data-i18n="l_ndvi"></span></label>
+          <div class="sub" id="ndviBox" hidden><input type="range" class="rng" id="ndviYear" min="0" value="0"><b id="ndviYearL"></b></div>
+          <div class="ramp" id="ndviRamp" hidden>
+            <i style="background:linear-gradient(90deg,rgb(120,90,50),rgb(200,170,90) 25%,rgb(190,210,90) 45%,rgb(60,170,70) 70%,rgb(10,90,40))"></i>
+            <div><span>NDVI 0.02</span><span>0.30</span></div>
+          </div>
+          <label class="tg"><input type="checkbox" data-layer="rgbLast" checked><span class="box"></span><span id="lblRgbLast"></span></label>
+          <label class="tg"><input type="checkbox" data-layer="rgbFirst"><span class="box"></span><span id="lblRgbFirst"></span></label>
+          <label class="tg"><input type="checkbox" data-layer="shore" checked><span class="box"></span><span data-i18n="l_shore"></span></label>
+          <label class="tg"><input type="checkbox" data-layer="cells" checked><span class="box"></span><span data-i18n="l_cells"></span></label>
+        </div>
+        <div class="side-sec">
+          <span class="label" data-i18n="legend"></span>
+          <ul class="leg" id="legend"></ul>
+        </div>
+        <div class="side-sec">
+          <div class="hint">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 2l9 5-4 1.2L6.5 12z"/><path d="M8.3 8.4L12 13"/></svg>
+            <span data-i18n="click_hint"></span>
+          </div>
+        </div>
       </div>
       <div id="sidePass" hidden>
-        <button class="btn ghost back" id="backBtn">← <span data-i18n="layers"></span></button>
+        <button class="back" id="backBtn" type="button">← <span data-i18n="back"></span></button>
         <div id="passRoot"></div>
       </div>
     </aside>
   </div>
 </div></section>
 
-<section id="ai"><div class="wrap">
-  <div class="kicker">PYTHON · SCIKIT-LEARN · LANDSAT 1–9</div>
-  <h1 class="h1" data-i18n="ai_title"></h1>
-  <p class="lead" data-i18n="ai_lead"></p>
+<!-- 03 · как работает ИИ -->
+<section id="ai" class="sec"><div class="wrap">
+  <header class="sec-head">
+    <span class="sec-n">03</span>
+    <h2 data-i18n="ai_title"></h2>
+    <span class="sec-meta">Python · scikit-learn · Landsat 1–9</span>
+    <p class="sec-lead" data-i18n="ai_lead"></p>
+  </header>
   <div class="steps">
     <div class="step"><h3 data-i18n="ai_s1"></h3><p data-i18n="ai_s1d"></p></div>
     <div class="step"><h3 data-i18n="ai_s2"></h3><p data-i18n="ai_s2d"></p></div>
@@ -90,16 +131,36 @@
     <div class="step"><h3 data-i18n="ai_s6"></h3><p data-i18n="ai_s6d"></p></div>
   </div>
   <div class="ai2">
-    <div class="card"><h3 data-i18n="ai_quality"></h3><p data-i18n="ai_quality_d"></p>
-      <div class="metrics"><div><div class="n" id="mAuc">—</div><div class="l" data-i18n="ai_auc"></div></div>
-        <div><div class="n" id="mAcc">—</div><div class="l" data-i18n="ai_acc"></div></div></div></div>
-    <div class="card"><h3 data-i18n="ai_imp"></h3><div class="imp" id="imp"></div></div>
-    <div class="card"><h3 data-i18n="ai_limits"></h3>
-      <ul class="limits"><li data-i18n="ai_l1"></li><li data-i18n="ai_l2"></li><li data-i18n="ai_l3"></li></ul></div>
+    <div>
+      <h3 data-i18n="ai_quality"></h3>
+      <p data-i18n="ai_quality_d"></p>
+      <div class="metrics">
+        <div><div class="n" id="mAuc">—</div><div class="label" data-i18n="ai_auc"></div></div>
+        <div><div class="n" id="mAcc">—</div><div class="label" data-i18n="ai_acc"></div></div>
+      </div>
+      <div class="scale" id="aucScale"></div>
+    </div>
+    <div>
+      <h3 data-i18n="ai_imp"></h3>
+      <p data-i18n="ai_imp_d"></p>
+      <div class="imp" id="imp"></div>
+    </div>
+    <div>
+      <h3 data-i18n="ai_limits"></h3>
+      <ol class="limits"><li data-i18n="ai_l1"></li><li data-i18n="ai_l2"></li><li data-i18n="ai_l3"></li></ol>
+    </div>
   </div>
 </div></section>
+</main>
 
-<footer><div class="wrap"><h4 data-i18n="tools"></h4><div data-i18n="tools_d"></div></div></footer>
+<footer><div class="wrap">
+  <div><span class="label" data-i18n="tools"></span><p data-i18n="tools_d"></p></div>
+  <div class="keys">
+    <span><kbd>Space</kbd><span data-i18n="key_space"></span></span>
+    <span><kbd>1–6</kbd><span data-i18n="key_num"></span></span>
+  </div>
+  <div class="colophon"><span>SEKSEUIL AI · INNOFEST Kyzylorda 2026</span><span>Landsat · NASA / USGS · Microsoft Planetary Computer</span></div>
+</div></footer>
 
 <script src="vendor/leaflet.js"></script>
 <script src="data/timelapse.js"></script>
