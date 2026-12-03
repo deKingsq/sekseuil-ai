@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070807">
+<title>SEKSEUIL AI — презентация</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070807'/%3E%3Cpath d='M16 4v24M4 16h24M7.5 7.5l17 17M24.5 7.5l-17 17' stroke='%23d4ff3a' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/fonts.css?v=p1">
+<link rel="stylesheet" href="tokens.css?v=p1">
+<link rel="stylesheet" href="passport.css?v=p1">
+<link rel="stylesheet" href="aral3d.css?v=p1">
+<link rel="stylesheet" href="scene3d.css?v=p1">
+<link rel="stylesheet" href="pitch.css?v=p1">
+</head>
+<body data-slide="0">
+
+<!-- фоновые 3D-сцены: у каждого слайда своя (data-scene у слайда) -->
+<div class="bg3d" id="sc-globe"></div>
+<div class="bg3d" id="bgAral" data-sc="aral"></div>
+<div class="bg3d" id="sc-storm"></div>
+<div class="bg3d" id="sc-voxel"></div>
+<div class="bg3d" id="sc-bars"></div>
+<div class="bg3d top" id="bgSea" data-sc="sea"></div>
+<div class="bg3d" id="sc-forest"></div>
+<div class="glow" aria-hidden="true"><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="flash" id="flash" aria-hidden="true"></div>
+
+<header class="ui-top">
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v24M4 16h24M7.5 7.5l17 17M24.5 7.5l-17 17" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>SEKSEUIL <b>AI</b></div>
+  <div class="ui-r"><span class="count" id="count">01 / 12</span><div class="langs"><button class="lang-btn" data-lang="kk">ҚАЗ</button><button class="lang-btn" data-lang="ru">РУС</button></div></div>
+</header>
+
+<main class="deck" id="deck">
+
+  <!-- 1 · обложка -->
+  <section class="slide s-cover" data-scene="globe:intro">
+    <div class="pad left">
+      <div class="eyebrow a"><span class="dot"></span>INNOFEST Kyzylorda 2026 · AI Software Development</div>
+      <h1 class="mega a"><span class="ln">SEKSEUIL</span><span class="ln acc">AI</span></h1>
+      <p class="lead a" data-i18n="cv_sub"></p>
+      <div class="hint a"><kbd>→</kbd><span data-i18n="cv_hint"></span></div>
+    </div>
+  </section>
+
+  <!-- 2 · таймлапс: Арал высыхает -->
+  <section class="slide s-tl" data-scene="aral">
+    <div class="pad left">
+      <div class="eyebrow a"><span class="dot"></span><span data-i18n="tl_kicker"></span></div>
+      <h2 class="h2 a" data-i18n="tl_title"></h2>
+      <div class="year a" id="tYear">1977</div>
+      <div class="stats a">
+        <div><div class="n water" id="tWater">37 925</div><div class="l" data-i18n="tl_water"></div></div>
+        <div><div class="n" id="tLost">0</div><div class="l" data-i18n="tl_lost"></div></div>
+      </div>
+      <div class="track a" id="tTrack"></div>
+    </div>
+  </section>
+
+  <!-- 3 · проблема -->
+  <section class="slide s-problem" data-scene="storm">
+    <div class="photo" aria-hidden="true"></div>
+    <div class="pad">
+      <div class="eyebrow a"><span class="dot red"></span><span data-i18n="pr_k"></span></div>
+      <h2 class="statement">
+        <span class="a" data-i18n="pr_l1"></span>
+        <span class="a big" data-i18n="pr_l2"></span>
+        <span class="a acc" data-i18n="pr_l3"></span>
+      </h2>
+      <div class="facts">
+        <div class="fact a"><b>01</b><span data-i18n="pr_f1"></span></div>
+        <div class="fact a"><b>02</b><span data-i18n="pr_f2"></span></div>
+        <div class="fact a"><b>03</b><span data-i18n="pr_f3"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · решение -->
+  <section class="slide s-sol" data-scene="voxel">
+    <div class="pad">
+      <div class="eyebrow a"><span class="dot"></span><span data-i18n="sol_k"></span></div>
+      <h2 class="h2 wide a" data-i18n="sol_t"></h2>
+      <div class="flow">
+        <div class="fcard a"><div class="ico"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="7" fill="none" stroke="currentColor" stroke-width="3"/><path d="M6 24h8M34 24h8M24 6v8M24 34v8M11 11l6 6M31 31l6 6M37 11l-6 6M17 31l-6 6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div><b>01</b><h3 data-i18n="sol1_t"></h3><p data-i18n="sol1_d"></p></div>
+        <div class="arrow a">→</div>
+        <div class="fcard a"><div class="ico"><svg viewBox="0 0 48 48"><path d="M6 40V8M6 40h36" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M10 34l8-9 7 5 9-13 6 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><b>02</b><h3 data-i18n="sol2_t"></h3><p data-i18n="sol2_d"></p></div>
+        <div class="arrow a">→</div>
+        <div class="fcard hl a"><div class="ico"><svg viewBox="0 0 48 48"><path d="M24 6c8 7 12 14 12 21a12 12 0 0 1-24 0c0-7 4-14 12-21z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M24 42V24M24 31l-6-5M24 28l5-4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div><b>03</b><h3 data-i18n="sol3_t"></h3><p data-i18n="sol3_d"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · цифры -->
+  <section class="slide s-nums" data-scene="bars">
+    <div class="pad left">
+      <div class="eyebrow a"><span class="dot"></span>Landsat 8/9 · 2014–2025</div>
+      <div class="hero-num a"><span class="cnt" data-to="851196">0</span><small data-i18n="ha"></small></div>
+      <p class="hero-l a" data-i18n="n_seabed"></p>
+      <div class="ngrid">
+        <div class="nc a" style="--c:#22c55e"><i></i><div class="v"><span class="cnt" data-to="48880">0</span><small data-i18n="ha"></small></div><div class="l" data-i18n="n_gain"></div></div>
+        <div class="nc a" style="--c:#ef4444"><i></i><div class="v"><span class="cnt" data-to="150753">0</span><small data-i18n="ha"></small></div><div class="l" data-i18n="n_loss"></div></div>
+        <div class="nc a" style="--c:#f5f5f0"><i></i><div class="v"><span class="cnt" data-to="148507">0</span><small data-i18n="ha"></small></div><div class="l" data-i18n="n_salt"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · 3D-карта ИИ -->
+  <section class="slide s-map3d" data-scene="sea">
+    <div class="pad top-left">
+      <div class="eyebrow a"><span class="dot"></span><span data-i18n="m3_k"></span></div>
+      <h2 class="h2 sm a" data-i18n="m3_t"></h2>
+      <div class="chips a" id="modeChips">
+        <button data-mode="rgb" data-i18n="m3_rgb"></button>
+        <button data-mode="classes" data-i18n="m3_cls"></button>
+        <button data-mode="pot" data-i18n="m3_pot"></button>
+      </div>
+      <ul class="legend a">
+        <li><i style="background:#22c55e"></i><span data-i18n="c2"></span></li>
+        <li><i style="background:#ef4444"></i><span data-i18n="c3"></span></li>
+        <li><i style="background:#f5f5f0"></i><span data-i18n="c6"></span></li>
+        <li><i style="background:#d6c496"></i><span data-i18n="c5"></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7 · NFC-момент: паспорт на телефоне -->
+  <section class="slide s-nfc">
+    <div class="pad split">
+      <div class="col-text">
+        <div class="eyebrow a"><span class="dot"></span><span data-i18n="nfc_k"></span></div>
+        <h2 class="h2 a" data-i18n="nfc_t"></h2>
+        <p class="lead a" data-i18n="nfc_d"></p>
+        <div class="nfc-card a" id="nfcCard">
+          <div class="nc-top"><span>SEKSEUIL <b>AI</b></span><span>№1</span></div>
+          <div class="nc-id" id="nfcId">L04</div>
+          <div class="nc-v" id="nfcV"></div>
+          <svg class="nc-ico" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 0 8M9.5 5.5a10 10 0 0 1 0 13M13 3a14 14 0 0 1 0 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+      <div class="col-phone a">
+        <div class="waves" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="screen" id="phoneScreen">
+            <div class="ph-bar"><span>SEKSEUIL <b>AI</b></span><span>ҚАЗ · РУС</span></div>
+            <div id="pRoot"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · модель ИИ -->
+  <section class="slide s-ai" data-scene="forest">
+    <div class="pad left">
+      <div class="eyebrow a"><span class="dot"></span><span data-i18n="ai_k"></span></div>
+      <h2 class="h2 sm a" data-i18n="ai_t"></h2>
+      <p class="lead a" data-i18n="ai_d"></p>
+      <div class="pot-line a"><b><span class="cnt" data-to="148701">0</span> <small data-i18n="ha"></small></b><span data-i18n="ai_pot"></span></div>
+    </div>
+  </section>
+
+  <!-- 8b · как проверяли модель -->
+  <section class="slide s-check">
+    <div class="pad split ai">
+      <div class="col-text">
+        <div class="eyebrow a"><span class="dot"></span><span data-i18n="ck_k"></span></div>
+        <h2 class="h2 sm a" data-i18n="ck_t"></h2>
+        <div class="metrics a">
+          <div><div class="mn">0.95</div><div class="ml">ROC AUC</div></div>
+          <div><div class="mn">87%</div><div class="ml" data-i18n="ai_acc2"></div></div>
+        </div>
+        <p class="lead a" data-i18n="ck_d"></p>
+      </div>
+      <div class="col-viz a">
+        <div class="checker" id="checker"></div>
+        <div class="checker-l"><span><i class="tr"></i><span data-i18n="ai_train"></span></span><span><i class="te"></i><span data-i18n="ai_test"></span></span></div>
+        <div class="imp" id="imp"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · ценность -->
+  <section class="slide s-value">
+    <div class="pad">
+      <div class="eyebrow a"><span class="dot"></span><span data-i18n="val_k"></span></div>
+      <h2 class="h2 a" data-i18n="val_t"></h2>
+      <div class="vgrid">
+        <div class="vc a"><b>01</b><h3 data-i18n="val_1"></h3></div>
+        <div class="vc a"><b>02</b><h3 data-i18n="val_2"></h3></div>
+        <div class="vc hl a"><b>03</b><h3 data-i18n="val_3"></h3></div>
+      </div>
+      <div class="pills a"><span data-i18n="val_f1"></span><span data-i18n="val_f2"></span><span data-i18n="val_f3"></span></div>
+    </div>
+  </section>
+
+  <!-- 10 · что дальше -->
+  <section class="slide s-next">
+    <div class="pad">
+      <div class="eyebrow a"><span class="dot"></span><span data-i18n="nx_k"></span></div>
+      <h2 class="h2 a" data-i18n="nx_t"></h2>
+      <ol class="road">
+        <li class="a"><b>01</b><span data-i18n="nx_1"></span></li>
+        <li class="a"><b>02</b><span data-i18n="nx_2"></span></li>
+        <li class="a"><b>03</b><span data-i18n="nx_3"></span></li>
+        <li class="a"><b>04</b><span data-i18n="nx_4"></span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 11 · финал -->
+  <section class="slide s-end" data-scene="globe:outro">
+    <div class="pad left">
+      <h2 class="thanks a">Рахмет!</h2>
+      <p class="lead a" data-i18n="end_d"></p>
+      <div class="qr-row a">
+        <div class="qr"><img src="data/qr-l04.svg" alt="QR L04"></div>
+        <div><div class="url">dekingsq.github.io/sekseuil-ai</div><p class="end-s" data-i18n="end_qr"></p></div>
+      </div>
+      <p class="tools a" data-i18n="end_tools"></p>
+    </div>
+  </section>
+
+</main>
+
+<div class="progress"><i id="bar"></i></div>
+<div class="keys-hint" id="keysHint">← → · F · L</div>
+<button class="nav-btn prev" id="prevBtn" aria-label="prev">←</button>
+<button class="nav-btn next" id="nextBtn" aria-label="next">→</button>
+
+<script src="data/timelapse.js?v=p1"></script>
+<script src="data/seabed.js?v=p1"></script>
+<script src="passport.js?v=p1"></script>
+<script src="vendor/three.min.js?v=p1"></script>
+<script src="data/tl-tex.js?v=p1"></script>
+<script src="data/tex.js?v=p1"></script>
+<script src="data/earth-tex.js?v=p2"></script>
+<script src="aral3d.js?v=p2"></script>
+<script src="scene3d.js?v=p2"></script>
+<script src="p3d-globe.js?v=p2"></script>
+<script src="p3d-storm.js?v=p2"></script>
+<script src="p3d-voxel.js?v=p2"></script>
+<script src="p3d-bars.js?v=p2"></script>
+<script src="p3d-forest.js?v=p2"></script>
+<script src="pitch.js?v=p2"></script>
+</body>
+</html>
