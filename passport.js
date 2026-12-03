@@ -1,30 +1,32 @@
-/* Общие функции: переводы, паспорт участка, графики, кропы снимков. Работает и на ноутбуке, и на телефоне. */
+/* Общие функции: переводы, паспорт участка, графики, кропы снимков. Работает и на ноутбуке, и на телефоне.
+   Классический скрипт (без модулей и fetch) — открывается и через file://, и с GitHub Pages.
+   Стили паспорта — passport.css (все правила внутри .pp). */
 (function () {
   const I18N = {
     ru: {
       brand_sub: "Спутниковый ИИ-контроль озеленения дна Арала",
       nav_aral: "Арал {f}–{y}", nav_map: "Карта ИИ", nav_ai: "Как работает ИИ",
-      tl_title: "Море, которое мы потеряли", tl_water: "Водная гладь в кадре, км²",
-      tl_lost: "Потеряно с {f} года, км²", tl_play: "Смотреть", tl_pause: "Пауза",
+      tl_title: "Море, которое мы потеряли", tl_water: "водная гладь в кадре, км²",
+      tl_lost: "потеряно с {f} года", tl_play: "Смотреть", tl_pause: "Пауза",
       tl_caption: "Реальные снимки Landsat (NASA/USGS), летние безоблачные композиты. Рамка ≈ 300 × 270 км.",
-      hero_lead: "<b>SEKSEUIL AI</b> — спутниковый ИИ-мониторинг озеленения высохшего дна Арала: где растительность приживается, где гибнет и где сажать саксаул дальше.",
-      map_lead: "Классы ИИ для каждой точки 80 × 80 м бывшего дна по снимкам {y0}–{y}. Дно разбито на {cells} участков 5 × 5 км, у каждого есть паспорт.",
-      kpi_seabed_k: "Бывшее дно", kpi_gain_k: "Зарастание", kpi_loss_k: "Гибель", kpi_salt_k: "Солончаки", kpi_pot_k: "Под посадку",
-      kpi_seabed: "бывшего дна проанализировано", kpi_gain: "зарастает / посадки прижились",
-      kpi_loss: "растительность погибает", kpi_salt: "солончаки — очаги солевых бурь",
-      kpi_pot: "ИИ рекомендует под посадку",
+      kpi_seabed: "га бывшего дна проанализировано", kpi_gain: "га зарастает / посадки прижились",
+      kpi_loss: "га — растительность погибает", kpi_salt: "га солончаков — очаги солевых бурь",
+      kpi_pot: "га ИИ рекомендует под посадку",
       layers: "Слои", l_rgb_last: "Снимок {y}", l_rgb_first: "Снимок {y}", l_ndvi: "Индекс растительности NDVI",
       l_classes: "Классы ИИ", l_pot: "Перспективность посадок (ИИ)", l_shore: "Берег моря 1977 г.", l_cells: "Сетка участков 5×5 км",
-      low: "низкий шанс", high: "высокий шанс",
-      year: "Год", legend: "Легенда, га", click_hint: "Нажмите на любой участок карты — откроется его паспорт.",
-      nfc_cards: "Участки на NFC-карточках", back: "Назад к слоям",
-      ft_L04: "Лучший участок", ft_L03: "Второй по успеху", ft_G16: "Зона гибели", ft_U13: "Очаг солевых бурь", ft_S18: "Где сажать дальше", ft_A14: "Природная растительность",
+      year: "Год", legend: "Легенда", click_hint: "Нажмите на любой участок карты — откроется его паспорт.",
+      nfc_cards: "Участки на NFC-карточках",
       pass_title: "Паспорт участка", pass_area: "Площадь бывшего дна", pass_coords: "Координаты центра",
       pass_before: "До", pass_after: "После", pass_ai: "Разметка ИИ", pass_ndvi: "Динамика растительности (NDVI)",
       pass_struct: "Структура участка", pass_reco: "Рекомендация ИИ", pass_pot: "Шанс приживаемости новых посадок",
       pass_avg: "среднее по дну", pass_this: "этот участок", ha: "га", close: "Закрыть",
-      drag: "← потяните →", open_map: "Открыть всю карту", pass_other: "Другие участки с карточек",
+      drag: "← потяните →", open_map: "Открыть всю карту",
+      pass_ai_note: "Цвета — классы ИИ, пунктир — граница участка 5×5 км.",
+      pass_ndvi_note: "Чем выше линия, тем зеленее участок.",
       p_intro: "Вы открыли паспорт реального участка на высохшем дне Аральского моря. Данные — <b>спутники Landsat</b>, анализ — <b>искусственный интеллект</b>.",
+      p_others: "Другие участки",
+      ft_L04: "Лучший участок", ft_L03: "Второй по успеху", ft_G16: "Зона гибели",
+      ft_U13: "Очаг солевых бурь", ft_S18: "Где сажать дальше", ft_A14: "Природная растительность",
       c2: "Зарастание / прижилось", c3: "Гибель растительности", c4: "Устойчивая растительность",
       c5: "Голый грунт", c6: "Солончак", c7: "Разреженная, без изменений", c1: "Вода",
       v_success: "Зарастание / посадки прижились", v_loss: "Гибель растительности", v_salt: "Солончак — очаг солевых бурь",
@@ -44,40 +46,37 @@
       ai_s6: "Решение", ai_s6d: "Паспорт каждого участка: статус, график, рекомендация — для акимата и лесхоза.",
       ai_quality: "Качество модели", ai_quality_d: "Проверка на участках, которые модель не видела при обучении (шахматка блоков 10×10 км).",
       ai_auc: "ROC AUC", ai_acc: "Точность", ai_imp: "Что важнее всего для модели",
-      ai_imp_d: "Вклад каждого из 8 признаков в решение модели.",
-      scale_rand: "0.5 — угадывание", scale_ideal: "1.0 — идеал",
       ai_limits: "Честно об ограничениях",
       ai_l1: "Спутник видит зелень, но не отличает посаженный саксаул от природного зарастания — для точного учёта нужны карты посадок лесхоза. Система готова их принять.",
       ai_l2: "Молодые саженцы в первые 1–2 года почти невидимы из космоса — эффект виден на 2–3-й год.",
       ai_l3: "Разрешение анализа ~80 м: это инструмент для контроля тысяч гектаров, а не отдельного куста.",
       tools: "Источники и инструменты",
       tools_d: "Данные: Landsat 1–9 (NASA/USGS), Collection 2, через Microsoft Planetary Computer. Код: Python, NumPy, scikit-learn, Rasterio, Leaflet. Код написан с помощью ИИ-ассистента Claude (Anthropic) — в соответствии с правилами INNOFEST раскрываем это открыто.",
-      key_space: "таймлапс", key_num: "паспорта участков NFC",
     },
     kk: {
       brand_sub: "Арал түбін көгалдандыруды ЖИ арқылы ғарыштан бақылау",
       nav_aral: "Арал {f}–{y}", nav_map: "ЖИ картасы", nav_ai: "ЖИ қалай жұмыс істейді",
-      tl_title: "Біз жоғалтқан теңіз", tl_water: "Кадрдағы су беті, км²",
-      tl_lost: "{f} жылдан бері жоғалды, км²", tl_play: "Көру", tl_pause: "Тоқтату",
+      tl_title: "Біз жоғалтқан теңіз", tl_water: "кадрдағы су беті, км²",
+      tl_lost: "{f} жылдан бері жоғалды", tl_play: "Көру", tl_pause: "Тоқтату",
       tl_caption: "Landsat (NASA/USGS) нақты түсірілімдері, жазғы бұлтсыз композиттер. Кадр ≈ 300 × 270 км.",
-      hero_lead: "<b>SEKSEUIL AI</b> — Арал теңізінің құрғаған түбін көгалдандыруды спутник арқылы ЖИ-мониторинг: өсімдік қай жерде тамыр алып жатыр, қай жерде жойылып жатыр және сексеуілді әрі қарай қайда отырғызу керек.",
-      map_lead: "{y0}–{y} жылдардағы түсірілімдер бойынша бұрынғы түбінің әр 80 × 80 м нүктесіне берілген ЖИ кластары. Түбі 5 × 5 км-лік {cells} учаскеге бөлінген, әрқайсысының паспорты бар.",
-      kpi_seabed_k: "Бұрынғы түбі", kpi_gain_k: "Көгеру", kpi_loss_k: "Жойылу", kpi_salt_k: "Сортаңдар", kpi_pot_k: "Отырғызуға",
-      kpi_seabed: "бұрынғы теңіз түбі талданды", kpi_gain: "көгеруде / екпелер тамыр алды",
-      kpi_loss: "өсімдік жойылуда", kpi_salt: "сортаң — тұзды дауыл ошақтары",
-      kpi_pot: "ЖИ отырғызуға ұсынады",
+      kpi_seabed: "га бұрынғы теңіз түбі талданды", kpi_gain: "га көгеруде / екпелер тамыр алды",
+      kpi_loss: "га — өсімдік жойылуда", kpi_salt: "га сортаң — тұзды дауыл ошақтары",
+      kpi_pot: "га ЖИ отырғызуға ұсынады",
       layers: "Қабаттар", l_rgb_last: "{y} жылғы сурет", l_rgb_first: "{y} жылғы сурет", l_ndvi: "NDVI өсімдік индексі",
       l_classes: "ЖИ кластары", l_pot: "Отырғызу перспективасы (ЖИ)", l_shore: "1977 ж. теңіз жағасы", l_cells: "5×5 км учаскелер торы",
-      low: "төмен мүмкіндік", high: "жоғары мүмкіндік",
-      year: "Жыл", legend: "Шартты белгілер, га", click_hint: "Картадағы кез келген учаскені басыңыз — оның паспорты ашылады.",
-      nfc_cards: "NFC-карточкалардағы учаскелер", back: "Қабаттарға оралу",
-      ft_L04: "Ең үздік учаске", ft_L03: "Табысы бойынша екінші", ft_G16: "Өсімдік жойылу аймағы", ft_U13: "Тұзды дауыл ошағы", ft_S18: "Келесі отырғызу орны", ft_A14: "Табиғи өсімдік",
+      year: "Жыл", legend: "Шартты белгілер", click_hint: "Картадағы кез келген учаскені басыңыз — оның паспорты ашылады.",
+      nfc_cards: "NFC-карточкалардағы учаскелер",
       pass_title: "Учаске паспорты", pass_area: "Бұрынғы түбінің ауданы", pass_coords: "Орталық координаттары",
       pass_before: "Дейін", pass_after: "Кейін", pass_ai: "ЖИ белгілеуі", pass_ndvi: "Өсімдік динамикасы (NDVI)",
       pass_struct: "Учаске құрылымы", pass_reco: "ЖИ ұсынысы", pass_pot: "Жаңа екпелердің тамыр алу мүмкіндігі",
       pass_avg: "түбі бойынша орташа", pass_this: "осы учаске", ha: "га", close: "Жабу",
-      drag: "← тартыңыз →", open_map: "Толық картаны ашу", pass_other: "Карточкалардағы басқа учаскелер",
+      drag: "← тартыңыз →", open_map: "Толық картаны ашу",
+      pass_ai_note: "Түстер — ЖИ кластары, пунктир — 5×5 км учаске шекарасы.",
+      pass_ndvi_note: "Сызық неғұрлым жоғары болса, учаске соғұрлым жасыл.",
       p_intro: "Сіз Арал теңізінің құрғап қалған түбіндегі нақты учаскенің паспортын ашып тұрсыз. Деректер — <b>Landsat спутниктері</b>, талдау — <b>жасанды интеллект</b>.",
+      p_others: "Басқа учаскелер",
+      ft_L04: "Ең үздік учаске", ft_L03: "Табысы бойынша екінші", ft_G16: "Өсімдік жойылу аймағы",
+      ft_U13: "Тұзды дауыл ошағы", ft_S18: "Келесі отырғызу орны", ft_A14: "Табиғи өсімдік",
       c2: "Көгеру / тамыр алды", c3: "Өсімдіктің жойылуы", c4: "Тұрақты өсімдік",
       c5: "Жалаңаш топырақ", c6: "Сортаң", c7: "Сирек, өзгеріссіз", c1: "Су",
       v_success: "Көгеру / екпелер тамыр алды", v_loss: "Өсімдік жойылуда", v_salt: "Сортаң — тұзды дауыл ошағы",
@@ -97,20 +96,18 @@
       ai_s6: "Шешім", ai_s6d: "Әр учаскенің паспорты: мәртебе, график, ұсыныс — әкімдік пен орман шаруашылығы үшін.",
       ai_quality: "Модель сапасы", ai_quality_d: "Модель оқу кезінде көрмеген учаскелерде тексерілді (10×10 км блоктардың шахматкасы).",
       ai_auc: "ROC AUC", ai_acc: "Дәлдік", ai_imp: "Модель үшін ең маңыздысы",
-      ai_imp_d: "8 белгінің әрқайсысының модель шешіміне қосқан үлесі.",
-      scale_rand: "0.5 — кездейсоқ болжам", scale_ideal: "1.0 — мінсіз",
       ai_limits: "Шектеулер туралы ашығын айтсақ",
       ai_l1: "Спутник көк желекті көреді, бірақ отырғызылған сексеуілді табиғи көгеруден ажыратпайды — нақты есеп үшін орман шаруашылығының екпе карталары керек. Жүйе оларды қабылдауға дайын.",
       ai_l2: "Жас көшеттер алғашқы 1–2 жылда ғарыштан әрең көрінеді — әсері 2–3-жылы байқалады.",
       ai_l3: "Талдау ажыратымдылығы ~80 м: бұл мыңдаған гектарды бақылау құралы, жеке бұтаны емес.",
       tools: "Дереккөздер мен құралдар",
       tools_d: "Деректер: Landsat 1–9 (NASA/USGS), Collection 2, Microsoft Planetary Computer арқылы. Код: Python, NumPy, scikit-learn, Rasterio, Leaflet. Код Claude (Anthropic) ЖИ-көмекшісінің көмегімен жазылды — INNOFEST ережелеріне сәйкес мұны ашық көрсетеміз.",
-      key_space: "таймлапс", key_num: "NFC учаскелерінің паспорттары",
     },
   };
 
   let lang = "kk";
   try { lang = localStorage.getItem("sx_lang") || "kk"; } catch (e) {}
+  if (lang !== "ru" && lang !== "kk") lang = "kk";
 
   function t(key, vars) {
     let s = (I18N[lang] && I18N[lang][key]) || I18N.ru[key] || key;
@@ -118,16 +115,26 @@
     return s;
   }
   function setLang(l) {
-    lang = l;
-    try { localStorage.setItem("sx_lang", l); } catch (e) {}
-    document.documentElement.lang = l === "kk" ? "kk" : "ru";
+    lang = l === "ru" ? "ru" : "kk";
+    try { localStorage.setItem("sx_lang", lang); } catch (e) {}
+    document.documentElement.lang = lang;
     document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n, window.SX_VARS); });
     document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = t(el.dataset.i18nHtml, window.SX_VARS); });
-    document.querySelectorAll(".lang-btn").forEach(b => { b.classList.toggle("on", b.dataset.lang === l); b.setAttribute("aria-pressed", b.dataset.lang === l); });
+    document.querySelectorAll(".lang-btn").forEach(b => {
+      const on = b.dataset.lang === lang;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
   }
-  const fmt = n => Math.round(n).toLocaleString("ru-RU").replace(/[,  \s]/g, " ");
+  // 2469 -> "2 469" (неразрывный пробел, чтобы число не переносилось)
+  function fmt(n) {
+    if (n == null || !isFinite(n)) return "—";
+    return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  }
+  const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
 
-  const VCOLOR = { success: "#22c55e", loss: "#ef4444", salt: "#e7e5df", potential: "#f5b83c", partial: "#84cc16", neutral: "#a39c8d" };
+  const VCOLOR = { success: "#22c55e", loss: "#ef4444", salt: "#e5e7eb", potential: "#f59e0b", partial: "#84cc16", neutral: "#9ca3af" };
+  const PLOT_LINE = "#d4ff3a"; // граница участка на кропах = акцент сайта
 
   // ---- кроп из полного снимка по границам участка (Меркатор)
   const merc = lat => Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360));
@@ -141,7 +148,12 @@
   }
   const imgCache = {};
   function loadImg(src) {
-    if (!imgCache[src]) imgCache[src] = new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
+    if (!imgCache[src]) imgCache[src] = new Promise((res, rej) => {
+      const im = new Image();
+      im.onload = () => res(im);
+      im.onerror = () => { delete imgCache[src]; rej(new Error("img " + src)); };
+      im.src = src;
+    });
     return imgCache[src];
   }
   async function drawCrop(canvas, D, cell, srcs) {
@@ -152,83 +164,208 @@
     const ctx = canvas.getContext("2d");
     ctx.imageSmoothingEnabled = srcs.length === 1;
     ims.forEach((im, i) => {
-      ctx.globalAlpha = i === 0 ? 1 : 0.62;
+      ctx.globalAlpha = i === 0 ? 1 : 0.6;
       ctx.drawImage(im, r.sx, r.sy, r.sw, r.sh, 0, 0, canvas.width, canvas.height);
     });
     ctx.globalAlpha = 1;
-    ctx.strokeStyle = "rgba(0,0,0,.5)"; ctx.lineWidth = 5; ctx.setLineDash([]);
+    ctx.strokeStyle = PLOT_LINE; ctx.lineWidth = 3; ctx.setLineDash([12, 8]);
     ctx.strokeRect(r.cell.x * scale, r.cell.y * scale, r.cell.w * scale, r.cell.h * scale);
-    ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.5; ctx.setLineDash([12, 8]);
-    ctx.strokeRect(r.cell.x * scale, r.cell.y * scale, r.cell.w * scale, r.cell.h * scale);
+    canvas.classList.add("ready");
     return canvas;
   }
 
-  // ---- график NDVI
+  // ---- график NDVI (SVG; узкий viewBox, чтобы подписи читались на телефоне)
+  let chartUid = 0;
   function ndviChart(years, vals, ref) {
-    const W = 560, H = 220, L = 42, R = 10, T = 34, B = 26;
-    const all = vals.concat(ref).filter(v => v != null && isFinite(v));
+    const W = 360, H = 196, L = 34, R = 14, T = 22, B = 26;
+    const gid = "sxg" + (++chartUid);
+    const ok = v => v != null && isFinite(v);
+    const all = vals.concat(ref).filter(ok);
     let lo = Math.min(...all), hi = Math.max(...all);
     const padv = Math.max((hi - lo) * 0.15, 0.01); lo = Math.max(lo - padv, -0.05); hi = hi + padv;
     const x = i => L + i * (W - L - R) / (years.length - 1);
     const y = v => T + (hi - v) / (hi - lo) * (H - T - B);
-    const path = arr => arr.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join(" ");
+    const path = arr => arr.map((v, i) => ok(v) ? (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1) : "").join(" ");
     let g = "";
-    for (let k = 0; k <= 4; k++) {
-      const v = lo + (hi - lo) * k / 4;
-      g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="grid"/><text x="${L - 8}" y="${y(v) + 3.5}" class="ax" text-anchor="end">${v.toFixed(2)}</text>`;
+    for (let k = 0; k <= 3; k++) {
+      const v = lo + (hi - lo) * k / 3, yy = y(v).toFixed(1);
+      g += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" class="grid"/><text x="${L - 6}" y="${(+yy + 3.5).toFixed(1)}" class="ax" text-anchor="end">${v.toFixed(2)}</text>`;
     }
-    years.forEach((yr, i) => { if (i % 2 === 0 || i === years.length - 1) g += `<text x="${x(i)}" y="${H - 6}" class="ax" text-anchor="middle">${yr}</text>`; });
-    const area = path(vals) + ` L${x(vals.length - 1)} ${H - B} L${x(0)} ${H - B} Z`;
-    const dots = vals.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="3.25" class="dot"><title>${years[i]}: ${v.toFixed(3)}</title></circle>`).join("");
-    return `<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="NDVI ${years[0]}–${years[years.length - 1]}">
-      <g class="lg"><line x1="${L}" x2="${L + 22}" y1="8" y2="8" class="line"/><text x="${L + 30}" y="12">${t("pass_this")}</text>
-      <line x1="${L + 160}" x2="${L + 182}" y1="8" y2="8" class="ref"/><text x="${L + 190}" y="12">${t("pass_avg")}</text></g>
-      ${g}<path d="${area}" class="area"/><path d="${path(ref)}" class="ref"/><path d="${path(vals)}" class="line"/>${dots}</svg>`;
+    years.forEach((yr, i) => { if (i % 3 === 0 || i === years.length - 1) g += `<text x="${x(i).toFixed(1)}" y="${H - 7}" class="ax" text-anchor="middle">${yr}</text>`; });
+    const n = vals.length - 1;
+    const area = path(vals) + ` L${x(n).toFixed(1)} ${H - B} L${x(0).toFixed(1)} ${H - B} Z`;
+    const dots = vals.map((v, i) => ok(v) ? `<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="${i === n ? 4.5 : 2.6}" class="dot${i === n ? " last" : ""}"><title>${years[i]}: ${v.toFixed(3)}</title></circle>` : "").join("");
+    const lastLbl = ok(vals[n]) ? `<text x="${x(n).toFixed(1)}" y="${(y(vals[n]) - 10).toFixed(1)}" class="val" text-anchor="end">${vals[n].toFixed(2)}</text>` : "";
+    return `<svg viewBox="0 0 ${W} ${H}" class="chart sx-chart" role="img" aria-label="NDVI ${years[0]}–${years[n]}">
+      <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${PLOT_LINE}" stop-opacity=".28"/><stop offset="1" stop-color="${PLOT_LINE}" stop-opacity="0"/></linearGradient></defs>
+      ${g}<path d="${area}" class="area" fill="url(#${gid})"/><path d="${path(ref)}" class="ref"/><path d="${path(vals)}" class="line" pathLength="1"/>${dots}${lastLbl}</svg>`;
   }
 
   const PARTS = [["gain", 2, "#22c55e"], ["loss", 3, "#ef4444"], ["stable", 4, "#15803d"], ["bare", 5, "#d6c496"], ["salt", 6, "#f5f5f0"], ["sparse", 7, "#a8966e"]];
   function structBar(c) {
     const tot = PARTS.reduce((s, p) => s + (c[p[0]] || 0), 0) || 1;
-    const bar = PARTS.filter(p => c[p[0]] > 0).map(p => `<span style="flex:${c[p[0]]};background:${p[2]}" title="${t("c" + p[1])}: ${fmt(c[p[0]])} ${t("ha")}"></span>`).join("");
-    const rows = PARTS.filter(p => c[p[0]] > 0).sort((a, b) => c[b[0]] - c[a[0]])
-      .map(p => `<li><i style="background:${p[2]}"></i><span>${t("c" + p[1])}</span><b>${fmt(c[p[0]])} ${t("ha")}</b><b>${Math.round(100 * c[p[0]] / tot)}%</b></li>`).join("");
+    const bar = PARTS.filter(p => c[p[0]] > 0).map(p => `<span style="flex:${c[p[0]]};background:${p[2]}" title="${esc(t("c" + p[1]))}: ${fmt(c[p[0]])} ${t("ha")}"></span>`).join("");
+    const rows = PARTS.filter(p => c[p[0]] > 0).sort((a, b) => c[b[0]] - c[a[0]]).map(p => {
+      const pc = 100 * c[p[0]] / tot;
+      return `<li><i style="background:${p[2]}"></i><span class="pp-sl-n">${t("c" + p[1])}</span><span class="pp-sl-ha">${fmt(c[p[0]])} ${t("ha")}</span><b>${pc < 1 ? "&lt;1" : Math.round(pc)}%</b></li>`;
+    }).join("");
     return `<div class="sbar">${bar}</div><ul class="slist">${rows}</ul>`;
   }
+
+  const KNOB = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const SPARK = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5z" fill="currentColor"/></svg>`;
 
   function passportHTML(D, c) {
     const y0 = D.years[0], y1 = D.years[D.years.length - 1];
     const lat = ((c.b[0][0] + c.b[1][0]) / 2).toFixed(4), lon = ((c.b[0][1] + c.b[1][1]) / 2).toFixed(4);
     const pot = c.pot == null || ["success", "loss"].includes(c.v) ? null : Math.round(c.pot * 100);
     const feat = (D.featured || []).find(f => f.id === c.id);
-    return `<article class="pp" data-id="${c.id}" style="--vc:${VCOLOR[c.v]}">
-      <div class="pp-kicker"><span class="kicker">${t("pass_title")}</span>${feat ? `<span class="label">NFC · ${t("ft_" + c.id)}</span>` : ""}</div>
-      <div class="pp-idrow"><h3 class="pp-id">${c.id}</h3><span class="pp-verdict"><i></i>${t("v_" + c.v)}</span></div>
-      <dl class="pp-meta"><div><dt>${t("pass_area")}</dt><dd>${fmt(c.area)} ${t("ha")}</dd></div>
-        <div><dt>${t("pass_coords")}</dt><dd>${lat}° N<br>${lon}° E</dd></div></dl>
-      <div class="ba">
-        <canvas class="ba-a" width="720"></canvas><canvas class="ba-b" width="720"></canvas>
-        <div class="ba-line"></div><span class="ba-l">${y0}</span><span class="ba-r">${y1}</span>
-        <input type="range" min="0" max="100" value="50" aria-label="${y0} / ${y1}">
+    const ftKey = "ft_" + c.id, ftitle = feat ? (t(ftKey) !== ftKey ? t(ftKey) : feat.title) : "";
+    const vc = VCOLOR[c.v] || VCOLOR.neutral;
+    let i = 0, sec = 0;
+    const rv = () => `rv" style="--i:${i++}`;
+    const h = (txt, extra) => `<h4 class="pp-h ${rv()}"><span class="pp-n">${String(++sec).padStart(2, "0")}</span><span>${txt}</span>${extra || ""}</h4>`;
+    const idChars = c.id.split("").map((ch, k) => `<span style="--k:${k}">${esc(ch)}</span>`).join("");
+    return `<article class="pp" data-id="${esc(c.id)}" style="--vc:${vc}">
+      <header class="pp-head">
+        <div class="pp-kicker ${rv()}"><i></i>${t("pass_title")}${feat ? " · NFC" : ""}</div>
+        <h2 class="pp-id" aria-label="${esc(c.id)}">${idChars}</h2>
+        ${ftitle ? `<div class="pp-ftitle ${rv()}">${esc(ftitle)}</div>` : ""}
+        <div class="pp-verdict ${rv()}"><i></i>${t("v_" + c.v)}</div>
+      </header>
+      <dl class="pp-meta ${rv()}">
+        <div><dt>${t("pass_area")}</dt><dd><b>${fmt(c.area)}</b> ${t("ha")}</dd></div>
+        <div><dt>${t("pass_coords")}</dt><dd class="pp-coord">${lat}°&nbsp;N<br>${lon}°&nbsp;E</dd></div>
+      </dl>
+      ${h(`${t("pass_before")} / ${t("pass_after")}`, `<em>${y0} → ${y1}</em>`)}
+      <div class="ba rv" style="--i:${i++};--pos:50%">
+        <canvas class="ba-a" width="720" height="720"></canvas><canvas class="ba-b" width="720" height="720"></canvas>
+        <span class="ba-tag ba-l">${y0}</span><span class="ba-tag ba-r">${y1}</span>
+        <div class="ba-line"><span class="ba-knob">${KNOB}</span></div>
+        <input class="ba-range" type="range" min="0" max="100" step="0.5" value="50" aria-label="${esc(t("drag"))}: ${y0} / ${y1}">
         <div class="ba-hint">${t("drag")}</div>
       </div>
-      <section class="pp-sec"><span class="label">${t("pass_ai")}</span><canvas class="pp-ai" width="720"></canvas></section>
-      <section class="pp-sec"><span class="label">${t("pass_ndvi")}</span>${ndviChart(D.years, c.ndvi, D.ndvi_mean)}</section>
-      <section class="pp-sec"><span class="label">${t("pass_struct")}</span>${structBar(c)}</section>
-      ${pot != null ? `<section class="pp-sec"><span class="label">${t("pass_pot")}</span><div class="pot"><div class="pot-bar"><span style="left:${pot}%"></span></div><b>${pot}%</b></div></section>` : ""}
-      <div class="reco"><span class="label">${t("pass_reco")}</span><p>${t("d_" + c.v, { y0 })}</p></div>
+      ${h(t("pass_ai"))}
+      <figure class="pp-fig ${rv()}"><canvas class="pp-ai" width="720" height="720"></canvas><figcaption>${t("pass_ai_note")}</figcaption></figure>
+      ${h(t("pass_struct"))}
+      <div class="pp-struct ${rv()}">${structBar(c)}</div>
+      ${h(t("pass_ndvi"))}
+      <div class="pp-chart ${rv()}">
+        <div class="pp-lg"><span class="this"><i></i>${t("pass_this")}</span><span class="avg"><i></i>${t("pass_avg")}</span></div>
+        ${ndviChart(D.years, c.ndvi, D.ndvi_mean)}
+        <p class="pp-note">${t("pass_ndvi_note")}</p>
+      </div>
+      ${pot != null ? `${h(t("pass_pot"))}<div class="pot ${rv()}"><b>${pot}<small>%</small></b><div class="pot-bar"><span style="--w:${pot}%"></span></div></div>` : ""}
+      <section class="reco ${rv()}"><h4><span class="pp-spark">${SPARK}</span>${t("pass_reco")}</h4><p>${t("d_" + c.v, { y0 })}</p></section>
     </article>`;
   }
 
-  function mountPassport(root, D, c) {
-    root.innerHTML = passportHTML(D, c);
-    const y0 = D.years[0], y1 = D.years[D.years.length - 1];
-    const a = root.querySelector(".ba-a"), b = root.querySelector(".ba-b"), ba = root.querySelector(".ba");
-    drawCrop(a, D, c, [`data/rgb_${y0}.jpg`]).then(cv => ba.style.setProperty("--ar", cv.width / cv.height)).catch(() => {});
-    drawCrop(b, D, c, [`data/rgb_${y1}.jpg`]).catch(() => {});
-    drawCrop(root.querySelector(".pp-ai"), D, c, [`data/rgb_${y1}.jpg`, "data/classes.png"]).catch(() => {});
-    const rng = ba.querySelector("input");
-    rng.addEventListener("input", () => { ba.style.setProperty("--pos", rng.value + "%"); ba.classList.add("touched"); });
+  const reduceMotion = () => { try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } };
+
+  // Слайдер «до / после»: свои pointer-события (жест по вертикали остаётся прокруткой страницы)
+  function wireSlider(ba, state) {
+    const rng = ba.querySelector(".ba-range");
+    const setPos = p => {
+      p = Math.max(0, Math.min(100, p));
+      ba.style.setProperty("--pos", p.toFixed(2) + "%");
+      rng.value = p;
+    };
+    const used = () => {
+      if (state.raf) { cancelAnimationFrame(state.raf); state.raf = 0; }
+      ba.classList.add("ba--used");
+    };
+    const fromEvent = e => { const r = ba.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; };
+    let drag = null;
+    ba.addEventListener("pointerdown", e => {
+      if (e.button > 0) return;
+      drag = { id: e.pointerId, moved: false };
+      if (e.pointerType === "mouse") { e.preventDefault(); try { ba.setPointerCapture(e.pointerId); } catch (_) {} used(); setPos(fromEvent(e)); }
+    });
+    ba.addEventListener("pointermove", e => {
+      if (!drag || drag.id !== e.pointerId) return;
+      if (!drag.moved) { drag.moved = true; used(); try { ba.setPointerCapture(e.pointerId); } catch (_) {} }
+      setPos(fromEvent(e));
+    });
+    const end = e => {
+      if (!drag || drag.id !== e.pointerId) return;
+      if (e.type === "pointerup" && !drag.moved) { used(); setPos(fromEvent(e)); } // тап — прыжок
+      drag = null;
+    };
+    ba.addEventListener("pointerup", end);
+    ba.addEventListener("pointercancel", () => { drag = null; });
+    rng.addEventListener("input", () => { used(); setPos(+rng.value); });
+    return setPos;
   }
 
-  window.SX = { t, setLang, get lang() { return lang; }, fmt, mountPassport, ndviChart, VCOLOR, loadImg };
+  // Короткая подсказка-«покачивание» шторки, когда слайдер впервые попал в кадр
+  function nudge(ba, setPos, state) {
+    if (reduceMotion() || ba.classList.contains("ba--used")) return;
+    const run = () => {
+      const t0 = performance.now(), dur = 1800;
+      const step = now => {
+        if (ba.classList.contains("ba--used")) return;
+        const k = Math.min(1, (now - t0) / dur);
+        setPos(50 + Math.sin(k * Math.PI * 2) * 14 * (1 - k * 0.35) * (k < 1 ? 1 : 0));
+        state.raf = k < 1 ? requestAnimationFrame(step) : 0;
+      };
+      state.raf = requestAnimationFrame(step);
+    };
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(es => {
+        if (es.some(x => x.isIntersecting)) { io.disconnect(); state.io = null; state.timer = setTimeout(run, 350); }
+      }, { threshold: 0.6 });
+      io.observe(ba); state.io = io;
+    } else state.timer = setTimeout(run, 900);
+  }
+
+  function mountPassport(root, D, c) {
+    // убрать хвосты прошлого монтирования (наблюдатель, анимация)
+    const prev = root.__sxPP;
+    if (prev) { if (prev.io) prev.io.disconnect(); if (prev.rio) prev.rio.disconnect(); if (prev.raf) cancelAnimationFrame(prev.raf); clearTimeout(prev.timer); clearTimeout(prev.safe); }
+    const same = root.dataset.ppId === c.id; // повторный рендер того же участка (смена языка) — без входной анимации
+    const state = root.__sxPP = { io: null, rio: null, raf: 0, timer: 0 };
+    root.dataset.ppId = c.id;
+    root.innerHTML = passportHTML(D, c);
+    const pp = root.querySelector(".pp");
+    if (same || reduceMotion()) pp.classList.add("pp--static");
+    else if ("IntersectionObserver" in window) {
+      // блоки проявляются, когда доходят до экрана; то, что видно сразу, — лесенкой
+      pp.classList.add("pp--io");
+      const rio = new IntersectionObserver(es => {
+        let n = 0;
+        es.forEach(e => {
+          if (!e.isIntersecting) return;
+          e.target.style.transitionDelay = (n++ * 70) + "ms";
+          e.target.classList.add("in");
+          rio.unobserve(e.target);
+        });
+      }, { rootMargin: "0px 0px -6% 0px" });
+      pp.querySelectorAll(".rv").forEach(el => rio.observe(el));
+      state.rio = rio;
+      // страховка: что уже на экране, не должно остаться невидимым
+      state.safe = setTimeout(() => {
+        pp.querySelectorAll(".rv:not(.in)").forEach(el => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add("in"); });
+      }, 2500);
+    }
+
+    const y0 = D.years[0], y1 = D.years[D.years.length - 1];
+    const ba = root.querySelector(".ba"), a = ba.querySelector(".ba-a"), b = ba.querySelector(".ba-b");
+    const setPos = wireSlider(ba, state);
+    const fail = e => { if (window.console) console.warn("SEKSEUIL passport:", e && e.message); };
+    Promise.all([drawCrop(a, D, c, [`data/rgb_${y0}.jpg`]), drawCrop(b, D, c, [`data/rgb_${y1}.jpg`])])
+      .then(() => {
+        if (state !== root.__sxPP) return;
+        ba.style.aspectRatio = a.width + " / " + a.height; // высота по пропорции кропа, без resize-слушателя
+        ba.classList.add("ready");
+        if (!same) nudge(ba, setPos, state);
+      }).catch(fail);
+    const ai = root.querySelector(".pp-ai");
+    drawCrop(ai, D, c, [`data/rgb_${y1}.jpg`, "data/classes.png"])
+      .then(() => { ai.style.aspectRatio = ai.width + " / " + ai.height; }).catch(fail);
+    return pp;
+  }
+
+  // добавить строки перевода из других модулей: SX.addI18n({ ru: {...}, kk: {...} })
+  function addI18n(d) { for (const l in d) I18N[l] = Object.assign(I18N[l] || {}, d[l]); }
+  window.SX = { t, setLang, addI18n, get lang() { return lang; }, fmt, mountPassport, ndviChart, VCOLOR, loadImg };
 })();

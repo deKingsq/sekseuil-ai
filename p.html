@@ -3,80 +3,92 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0e0d0b">
-<meta name="description" content="Паспорт участка высохшего дна Аральского моря — SEKSEUIL AI, Landsat 2014–2025.">
+<meta name="theme-color" content="#070807">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
 <title>SEKSEUIL AI — паспорт участка</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e0d0b'/%3E%3Cpath d='M6 9c5-5 17-5 21 2s1 16-7 17S2 25 3 17 4 11 6 9z' fill='none' stroke='%2362b4e8' stroke-width='1.8' opacity='.5'/%3E%3Cpath d='M10 11c4-3 12-2 14 3s-1 11-6 11-10-3-10-8 0-5 2-6z' fill='none' stroke='%2362b4e8' stroke-width='1.8' opacity='.85'/%3E%3Cpath d='M14 14c3-1 7 0 7 4s-2 5-5 5-4-3-4-5 1-3 2-4z' fill='%23d9a845'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070807'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23d4ff3a'/%3E%3Cpath d='M32 46V24M32 33l-7-5M32 29l6-6M32 39l7-4' stroke='%230b0d04' stroke-width='3.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="vendor/fonts.css">
-<link rel="stylesheet" href="app.css">
-<style>
-  body { background: var(--bg-2); }
-  .mtop { position: sticky; top: 0; z-index: 10; height: 52px; padding: 0 16px; padding-top: env(safe-area-inset-top);
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    background: rgba(21, 20, 17, .9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
-  .mtop .logo svg { width: 24px; height: 24px; }
-  .mtop .logo .wm { font-size: 13.5px; }
-  .m { max-width: 600px; margin: 0 auto; padding: 18px 16px calc(40px + env(safe-area-inset-bottom)); }
-  .intro { font-size: 14px; line-height: 1.5; color: var(--muted); padding-bottom: 18px; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
-  .intro b { color: var(--text); font-weight: 500; }
-  #passRoot { padding: 0; }
-  .pp-id { font-size: 64px; }
-  .others { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line-2); }
-  .others .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 12px; }
-  .others a { display: block; background: var(--bg-2); padding: 11px 10px 12px; text-decoration: none; }
-  .others a b { display: block; font: 600 16px var(--mono); color: var(--text); }
-  .others a span { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 11.5px; line-height: 1.3; color: var(--muted); }
-  .others a span i { width: 7px; height: 7px; border-radius: 50%; flex: none; }
-  .others a.on { background: var(--bg-3); }
-  .others a.on b { color: var(--sand); }
-  .full { width: 100%; height: 48px; margin-top: 20px; }
-  .credit { margin-top: 26px; color: var(--faint); font: 500 10.5px/1.6 var(--mono); letter-spacing: .05em; text-transform: uppercase; text-align: center; }
-</style>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="passport.css">
 </head>
-<body>
-<header class="mtop">
-  <a class="logo" href="index.html" aria-label="SEKSEUIL AI">
-    <svg viewBox="0 0 32 32" aria-hidden="true">
-      <path d="M6 9c5-5 17-5 21 2s1 16-7 17S2 25 3 17 4 11 6 9z" fill="none" stroke="#62b4e8" stroke-width="1.6" opacity=".45"/>
-      <path d="M10 11c4-3 12-2 14 3s-1 11-6 11-10-3-10-8 0-5 2-6z" fill="none" stroke="#62b4e8" stroke-width="1.6" opacity=".8"/>
-      <path d="M14 14c3-1 7 0 7 4s-2 5-5 5-4-3-4-5 1-3 2-4z" fill="#d9a845"/>
-    </svg>
-    <span class="wm">SEKSEUIL<em>AI</em></span>
-  </a>
-  <div class="langs"><button class="lang-btn" data-lang="kk">ҚАЗ</button><button class="lang-btn" data-lang="ru">РУС</button></div>
+<body class="pg">
+<header class="pg-top">
+  <div class="pg-bar">
+    <a class="pg-logo" href="index.html" aria-label="SEKSEUIL AI">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#d4ff3a"/>
+        <path d="M32 50V22M32 33l-9-6M32 29l8-8M32 41l9-5" stroke="#0b0d04" stroke-width="4.6" stroke-linecap="round" fill="none"/>
+      </svg>
+      <b>SEKSEUIL <span>AI</span></b>
+    </a>
+    <div class="pg-lang" role="group" aria-label="Тіл / Язык">
+      <button type="button" class="lang-btn" data-lang="kk">ҚАЗ</button><button type="button" class="lang-btn" data-lang="ru">РУС</button>
+    </div>
+  </div>
 </header>
-<main class="m">
-  <p class="intro" data-i18n-html="p_intro"></p>
+
+<main class="pg-main">
+  <p class="pg-intro" data-i18n-html="p_intro"></p>
   <div id="passRoot"></div>
-  <nav class="others">
-    <span class="label" data-i18n="pass_other"></span>
-    <div class="grid" id="others"></div>
+
+  <nav class="pg-others" aria-labelledby="othersH">
+    <h3 id="othersH"><span data-i18n="p_others"></span><small>NFC</small></h3>
+    <div class="pg-grid" id="others"></div>
   </nav>
-  <a class="btn full" id="fullBtn" href="index.html"><span data-i18n="open_map"></span>
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-  <div class="credit">Landsat 8/9 · NASA / USGS<br>SEKSEUIL AI · INNOFEST Kyzylorda 2026</div>
+
+  <a class="pg-cta" id="fullBtn" href="index.html">
+    <span data-i18n="open_map"></span>
+    <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
+  </a>
+
+  <p class="pg-foot">Landsat 8/9 · NASA/USGS · INNOFEST Kyzylorda 2026</p>
 </main>
+
 <script src="data/seabed.js"></script>
 <script src="passport.js"></script>
 <script>
 (function () {
-  const D = window.SEABED, byId = Object.fromEntries(D.cells.map(c => [c.id, c])), { t, VCOLOR } = window.SX;
+  var SX = window.SX, D = window.SEABED;
+  var byId = {};
+  D.cells.forEach(function (c) { byId[c.id] = c; });
   window.SX_VARS = { y: D.years[D.years.length - 1], y0: D.years[0], n: D.years.length };
-  function render(keepScroll) {
-    const id = (location.hash.replace("#", "").replace("plot=", "") || D.featured[0].id).toUpperCase();
-    const c = byId[id] || byId[D.featured[0].id];
-    window.SX.mountPassport(document.getElementById("passRoot"), D, c);
-    document.getElementById("others").innerHTML = D.featured.map(f => {
-      const fc = byId[f.id];
-      return `<a href="#${f.id}" class="${f.id === c.id ? "on" : ""}"><b>${f.id}</b><span><i style="background:${VCOLOR[fc.v]}"></i>${t("ft_" + f.id)}</span></a>`;
-    }).join("");
-    document.getElementById("fullBtn").href = "index.html#plot=" + c.id;
-    document.title = "SEKSEUIL AI — " + c.id;
-    if (!keepScroll) window.scrollTo(0, 0);
+  var ARROW = '<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  // #L04, #l04, #plot=L04, #plot=l04 → L04; неизвестный ID → первый участок с NFC-карточки
+  function currentId() {
+    var h = location.hash.slice(1);
+    try { h = decodeURIComponent(h); } catch (e) {}
+    h = h.replace(/^\/?(plot=)?/i, "").trim().toUpperCase();
+    if (byId[h]) return h;
+    var m = h.match(/[A-Z]\d{1,3}/);
+    if (m && byId[m[0]]) return m[0];
+    return D.featured[0].id;
   }
-  document.querySelectorAll(".lang-btn").forEach(b => b.addEventListener("click", () => { window.SX.setLang(b.dataset.lang); render(true); }));
-  window.addEventListener("hashchange", () => render(false));
-  window.SX.setLang(window.SX.lang);
+
+  var shownId = null;
+  function render(scroll) {
+    var id = currentId(), c = byId[id];
+    SX.mountPassport(document.getElementById("passRoot"), D, c);
+    var others = D.featured.filter(function (f) { return f.id !== id; });
+    document.getElementById("others").innerHTML = others.map(function (f) {
+      var fc = byId[f.id]; if (!fc) return "";
+      var key = "ft_" + f.id, title = SX.t(key) !== key ? SX.t(key) : f.title;
+      return '<a class="pg-card" href="#' + f.id + '" style="--c:' + (SX.VCOLOR[fc.v] || "#9ca3af") + '">' +
+        '<span class="id">' + f.id + '</span><i class="dot" title="' + SX.t("v_" + fc.v) + '"></i>' +
+        '<span class="ttl">' + title + '</span>' + ARROW + '</a>';
+    }).join("");
+    document.getElementById("fullBtn").href = "index.html#plot=" + id;
+    document.title = "SEKSEUIL AI — " + id;
+    if (scroll && shownId !== id) window.scrollTo(0, 0);
+    shownId = id;
+  }
+
+  document.querySelectorAll(".lang-btn").forEach(function (b) {
+    b.addEventListener("click", function () { SX.setLang(b.dataset.lang); render(false); });
+  });
+  window.addEventListener("hashchange", function () { render(true); });
+  SX.setLang(SX.lang);
   render(false);
 })();
 </script>
